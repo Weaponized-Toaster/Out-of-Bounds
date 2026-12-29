@@ -2,7 +2,7 @@
 
 A Backrooms addon for **Minecraft: Bedrock Edition**, built one level at a time.
 
-![A hall of yellow pillars that goes on and on](post/01_pillars.jpg)
+![Yellow wallpaper, a doorway, and more yellow rooms behind it](tools/icons/photo_full.png)
 
 Level 0 is available now: an endless maze of yellow rooms that rearranges itself when you are not looking. More levels are on the way.
 
