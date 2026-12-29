@@ -23,7 +23,7 @@ Level 0 is available now: an endless maze of yellow rooms that rearranges itself
 
 ## Building it
 
-You need Python with NumPy and Pillow, FFmpeg, and Node.js.
+You need Python with NumPy, Pillow and Numba, FFmpeg, and Node.js.
 
 ```
 npm install
