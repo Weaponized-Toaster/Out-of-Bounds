@@ -1,0 +1,30 @@
+title: Commands
+under: wiki
+about: The addon's commands, for operators in worlds with cheats on.
+---
+<p>For operators, in worlds with cheats turned on. Everyone else has to find their own way in and out.</p>
+<div class="wide"><table class="stack">
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>/backrooms:enter</code></td><td>Takes you into Level 0 from where you stand</td></tr>
+<tr><td><code>/backrooms:leave</code></td><td>Takes you back to the surface</td></tr>
+<tr><td><code>/backrooms:goto &lt;area&gt; [unexplored]</code></td><td>Takes you to the closest area of a kind. Add <code>true</code> to get the closest one nobody has explored</td></tr>
+<tr><td><code>/backrooms:shift</code></td><td>Makes the rooms behind you rearrange now</td></tr>
+<tr><td><code>/backrooms:reset</code></td><td>Replaces Level 0 with a new one for everyone, except right around each player</td></tr>
+</table></div>
+<h2>Areas for goto</h2>
+<div class="wide"><table class="stack">
+<tr><th>Name</th><th>Where it takes you</th></tr>
+<tr><td><code>halls</code>, <code>rooms</code></td><td>The ordinary parts of the maze</td></tr>
+<tr><td><code>open</code></td><td>An open hall</td></tr>
+<tr><td><code>pillars</code></td><td>A pillar hall</td></tr>
+<tr><td><code>arches</code></td><td>An archway</td></tr>
+<tr><td><code>blackout</code></td><td>A Blackout Zone</td></tr>
+<tr><td><code>holes</code></td><td>The Holes</td></tr>
+<tr><td><code>manila</code></td><td>Just outside a Manila Room</td></tr>
+<tr><td><code>almond_water</code>, <code>crate</code></td><td>The closest one. Keep your eyes on it</td></tr>
+<tr><td><code>exit</code></td><td>A way out. This spoils it</td></tr>
+</table></div>
+<h2>Examples</h2>
+<p><code>/backrooms:goto manila</code> takes you to the closest Manila Room.</p>
+<p><code>/backrooms:goto blackout true</code> takes you to the closest Blackout Zone nobody has been to.</p>
+<p><code>/execute as &lt;whoever&gt; run backrooms:goto exit</code> takes <code>&lt;whoever&gt;</code> to the exit closest to them. It works on anybody in the world, whichever dimension they're in. If their name has a space in it, put it in quotes.</p>

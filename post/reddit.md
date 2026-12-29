@@ -18,7 +18,7 @@ It's free, needs Bedrock 1.26.60 or newer with no experimental features, and loo
 
 Heads up: it has flickering lights, sudden darkness and a ringing sound.
 
-Download: [PASTE YOUR LINK HERE]
+Download: https://www.curseforge.com/minecraft-bedrock/addons/the-backrooms-out-of-bounds
 
 I haven't been able to test it on phones, so if you try it there, please tell me how it runs. And if you make it out, tell me how long it took.
 
