@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "tile_stain2",
+    "heightmap": "tile_stain2_height",
+    "metalness_emissive_roughness": "tile_stain2_mer"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:skirting",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:n": [
+          false,
+          true
+        ],
+        "backrooms:e": [
+          false,
+          true
+        ],
+        "backrooms:s": [
+          false,
+          true
+        ],
+        "backrooms:w": [
+          false,
+          true
+        ],
+        "backrooms:nw": [
+          false,
+          true
+        ],
+        "backrooms:ne": [
+          false,
+          true
+        ],
+        "backrooms:se": [
+          false,
+          true
+        ],
+        "backrooms:sw": [
+          false,
+          true
+        ],
+        "backrooms:socket": [
+          "none",
+          "n",
+          "e",
+          "s",
+          "w"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_skirting",
+          "render_method": "opaque"
+        },
+        "socket": {
+          "texture": "backrooms_socket",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.backrooms_skirting",
+        "bone_visibility": {
+          "n": "q.block_state('backrooms:n')",
+          "e": "q.block_state('backrooms:e')",
+          "s": "q.block_state('backrooms:s')",
+          "w": "q.block_state('backrooms:w')",
+          "nw": "q.block_state('backrooms:nw')",
+          "ne": "q.block_state('backrooms:ne')",
+          "se": "q.block_state('backrooms:se')",
+          "sw": "q.block_state('backrooms:sw')",
+          "socket_n": "q.block_state('backrooms:socket') == 'n'",
+          "socket_e": "q.block_state('backrooms:socket') == 'e'",
+          "socket_s": "q.block_state('backrooms:socket') == 's'",
+          "socket_w": "q.block_state('backrooms:socket') == 'w'"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": false,
+      "minecraft:replaceable": {},
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    }
+  }
+}

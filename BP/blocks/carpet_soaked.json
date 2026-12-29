@@ -1,0 +1,1791 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:carpet_soaked",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:nw": [
+          0,
+          1,
+          2
+        ],
+        "backrooms:ne": [
+          0,
+          1,
+          2
+        ],
+        "backrooms:sw": [
+          0,
+          1,
+          2
+        ],
+        "backrooms:se": [
+          0,
+          1,
+          2
+        ],
+        "backrooms:cut": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_carpet_soaked_10000",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.backrooms_soaked"
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00220",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_00221",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01000",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01001",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01220",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_01221",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02000",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02001",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02220",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 0 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_02221",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10000",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10001",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10220",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_10221",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11000",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11001",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11220",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_11221",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12000",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12001",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12220",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 1 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_12221",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20000",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20001",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20220",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 0 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_20221",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21000",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21001",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21220",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 1 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_21221",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22000",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22001",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22010",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22011",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22020",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 0 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22021",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22100",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22101",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22110",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22111",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22120",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 1 && q.block_state('backrooms:se') == 2 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22121",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22200",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 0 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22201",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22210",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:nw') == 2 && q.block_state('backrooms:ne') == 2 && q.block_state('backrooms:sw') == 2 && q.block_state('backrooms:se') == 1 && q.block_state('backrooms:cut') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_carpet_soaked_22211",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

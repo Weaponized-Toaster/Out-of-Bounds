@@ -1,0 +1,96 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:light_panel",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:tint": [
+          "off",
+          "warm",
+          "cool",
+          "green"
+        ],
+        "backrooms:half": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_light_off",
+          "render_method": "opaque"
+        },
+        "trim": {
+          "texture": "backrooms_trim",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.backrooms_light_a"
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('backrooms:tint') == 'warm'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_light_warm",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:tint') == 'cool'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_light_cool",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:tint') == 'green'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_light_green",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:half') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.backrooms_light_b"
+          }
+        }
+      }
+    ]
+  }
+}

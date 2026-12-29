@@ -1,0 +1,17 @@
+{
+  "name": "backrooms-addon",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "@minecraft/server": "2.12.0",
+    "@minecraft/server-graphics": "1.0.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "test": "node --test tests/layout.test.mjs tests/runtime.test.mjs",
+    "check": "tsc --allowJs --checkJs --noEmit --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck BP/scripts/main.js",
+    "test:packs": "python tests/install_test.py && python tests/packs_test.py",
+    "install-packs": "python tools/install.py"
+  }
+}

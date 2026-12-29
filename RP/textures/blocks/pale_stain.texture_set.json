@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "pale_stain",
+    "heightmap": "pale_stain_height",
+    "metalness_emissive_roughness": "pale_stain_mer"
+  }
+}

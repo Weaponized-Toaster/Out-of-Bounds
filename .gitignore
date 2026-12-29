@@ -1,0 +1,8 @@
+node_modules/
+*.tmp.wav
+__pycache__/
+# the .mcaddon: built with tools/package.py, shared as a download rather than kept in here
+dist/
+# early clips that are not ours to share; the addon makes its own wind and ringing now
+tools/sounds/wind.mp3
+tools/sounds/tinnitus.mp3

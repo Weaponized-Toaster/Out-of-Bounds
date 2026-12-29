@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "wall_stain2",
+    "heightmap": "wall_stain2_height",
+    "metalness_emissive_roughness": "wall_stain2_mer"
+  }
+}

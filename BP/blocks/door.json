@@ -1,0 +1,273 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:door",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:side": [
+          "n",
+          "e",
+          "s",
+          "w"
+        ],
+        "backrooms:top": [
+          false,
+          true
+        ],
+        "backrooms:open": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_oak",
+          "render_method": "opaque"
+        },
+        "standing": {
+          "texture": "backrooms_oak_up",
+          "render_method": "opaque"
+        },
+        "door_low": {
+          "texture": "backrooms_door_low",
+          "render_method": "opaque"
+        },
+        "door_top": {
+          "texture": "backrooms_door_top",
+          "render_method": "opaque"
+        },
+        "brass": {
+          "texture": "backrooms_brass",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.backrooms_door",
+        "bone_visibility": {
+          "n_low": "q.block_state('backrooms:side') == 'n' && !q.block_state('backrooms:top') && q.block_state('backrooms:open')",
+          "n_low_shut": "q.block_state('backrooms:side') == 'n' && !q.block_state('backrooms:top') && !q.block_state('backrooms:open')",
+          "n_low_frame": "q.block_state('backrooms:side') == 'n' && !q.block_state('backrooms:top')",
+          "n_top": "q.block_state('backrooms:side') == 'n' && q.block_state('backrooms:top') && q.block_state('backrooms:open')",
+          "n_top_shut": "q.block_state('backrooms:side') == 'n' && q.block_state('backrooms:top') && !q.block_state('backrooms:open')",
+          "n_top_frame": "q.block_state('backrooms:side') == 'n' && q.block_state('backrooms:top')",
+          "e_low": "q.block_state('backrooms:side') == 'e' && !q.block_state('backrooms:top') && q.block_state('backrooms:open')",
+          "e_low_shut": "q.block_state('backrooms:side') == 'e' && !q.block_state('backrooms:top') && !q.block_state('backrooms:open')",
+          "e_low_frame": "q.block_state('backrooms:side') == 'e' && !q.block_state('backrooms:top')",
+          "e_top": "q.block_state('backrooms:side') == 'e' && q.block_state('backrooms:top') && q.block_state('backrooms:open')",
+          "e_top_shut": "q.block_state('backrooms:side') == 'e' && q.block_state('backrooms:top') && !q.block_state('backrooms:open')",
+          "e_top_frame": "q.block_state('backrooms:side') == 'e' && q.block_state('backrooms:top')",
+          "s_low": "q.block_state('backrooms:side') == 's' && !q.block_state('backrooms:top') && q.block_state('backrooms:open')",
+          "s_low_shut": "q.block_state('backrooms:side') == 's' && !q.block_state('backrooms:top') && !q.block_state('backrooms:open')",
+          "s_low_frame": "q.block_state('backrooms:side') == 's' && !q.block_state('backrooms:top')",
+          "s_top": "q.block_state('backrooms:side') == 's' && q.block_state('backrooms:top') && q.block_state('backrooms:open')",
+          "s_top_shut": "q.block_state('backrooms:side') == 's' && q.block_state('backrooms:top') && !q.block_state('backrooms:open')",
+          "s_top_frame": "q.block_state('backrooms:side') == 's' && q.block_state('backrooms:top')",
+          "w_low": "q.block_state('backrooms:side') == 'w' && !q.block_state('backrooms:top') && q.block_state('backrooms:open')",
+          "w_low_shut": "q.block_state('backrooms:side') == 'w' && !q.block_state('backrooms:top') && !q.block_state('backrooms:open')",
+          "w_low_frame": "q.block_state('backrooms:side') == 'w' && !q.block_state('backrooms:top')",
+          "w_top": "q.block_state('backrooms:side') == 'w' && q.block_state('backrooms:top') && q.block_state('backrooms:open')",
+          "w_top_shut": "q.block_state('backrooms:side') == 'w' && q.block_state('backrooms:top') && !q.block_state('backrooms:open')",
+          "w_top_frame": "q.block_state('backrooms:side') == 'w' && q.block_state('backrooms:top')"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('backrooms:side') == 'n' && !q.block_state('backrooms:open')",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -1.5,
+              0,
+              -8
+            ],
+            "size": [
+              3.0,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -1.5,
+              0,
+              -8
+            ],
+            "size": [
+              3.0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:side') == 'n' && q.block_state('backrooms:open')",
+        "components": {
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              4
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:side') == 'e' && !q.block_state('backrooms:open')",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -1.5
+            ],
+            "size": [
+              16,
+              16,
+              3.0
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -1.5
+            ],
+            "size": [
+              16,
+              16,
+              3.0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:side') == 'e' && q.block_state('backrooms:open')",
+        "components": {
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:side') == 's' && !q.block_state('backrooms:open')",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -1.5,
+              0,
+              -8
+            ],
+            "size": [
+              3.0,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -1.5,
+              0,
+              -8
+            ],
+            "size": [
+              3.0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:side') == 's' && q.block_state('backrooms:open')",
+        "components": {
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              4
+            ],
+            "size": [
+              16,
+              16,
+              4
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:side') == 'w' && !q.block_state('backrooms:open')",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -1.5
+            ],
+            "size": [
+              16,
+              16,
+              3.0
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -1.5
+            ],
+            "size": [
+              16,
+              16,
+              3.0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:side') == 'w' && q.block_state('backrooms:open')",
+        "components": {
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

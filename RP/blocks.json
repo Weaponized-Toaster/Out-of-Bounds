@@ -1,0 +1,93 @@
+{
+  "format_version": "1.21.40",
+  "backrooms:wall": {
+    "sound": "wood"
+  },
+  "backrooms:wall_base": {
+    "sound": "wood"
+  },
+  "backrooms:wall_pale": {
+    "sound": "stone"
+  },
+  "backrooms:carpet": {
+    "sound": "cloth"
+  },
+  "backrooms:carpet_damp": {
+    "sound": "cloth"
+  },
+  "backrooms:carpet_soaked": {
+    "sound": "mud"
+  },
+  "backrooms:plenum": {
+    "sound": "stone"
+  },
+  "backrooms:ceiling_edge": {
+    "sound": "stone"
+  },
+  "backrooms:subfloor": {
+    "sound": "stone"
+  },
+  "backrooms:ceiling": {
+    "sound": "stone"
+  },
+  "backrooms:light": {
+    "sound": "glass"
+  },
+  "backrooms:light_cool": {
+    "sound": "glass"
+  },
+  "backrooms:light_green": {
+    "sound": "glass"
+  },
+  "backrooms:light_panel": {
+    "sound": "glass"
+  },
+  "backrooms:skirting": {
+    "sound": "wood"
+  },
+  "backrooms:door_frame": {
+    "sound": "wood"
+  },
+  "backrooms:arch": {
+    "sound": "stone"
+  },
+  "backrooms:manila_wall": {
+    "sound": "wood"
+  },
+  "backrooms:brown_wall": {
+    "sound": "wood"
+  },
+  "backrooms:boards": {
+    "sound": "wood"
+  },
+  "backrooms:door": {
+    "sound": "wood"
+  },
+  "backrooms:moulding": {
+    "sound": "wood"
+  },
+  "backrooms:radio": {
+    "sound": "wood"
+  },
+  "backrooms:table": {
+    "sound": "wood"
+  },
+  "backrooms:chair": {
+    "sound": "wood"
+  },
+  "backrooms:fluid": {
+    "sound": "mud"
+  },
+  "backrooms:thin_wall": {
+    "sound": "wood"
+  },
+  "backrooms:almond_bottle": {
+    "sound": "metal"
+  },
+  "backrooms:crate": {
+    "sound": "wood"
+  },
+  "backrooms:debris": {
+    "sound": "stone"
+  }
+}

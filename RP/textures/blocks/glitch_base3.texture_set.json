@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "glitch_base3",
+    "heightmap": "glitch_base3_height",
+    "metalness_emissive_roughness": "glitch_base3_mer"
+  }
+}

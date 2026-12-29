@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "carpet_soaked_12111",
+    "heightmap": "carpet_soaked_12111_height",
+    "metalness_emissive_roughness": "carpet_soaked_12111_mer"
+  }
+}

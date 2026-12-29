@@ -1,0 +1,150 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:wall",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:wear": [
+          "a",
+          "b",
+          "c",
+          "bubble",
+          "ghost",
+          "scuff",
+          "crack",
+          "stain0",
+          "stain1",
+          "stain2",
+          "stain3"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_wall_a",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:light_dampening": 15,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('backrooms:wear') == 'b'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_b",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'c'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_c",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'bubble'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_bubble",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'ghost'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_ghost",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'scuff'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_scuff",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'crack'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_crack",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'stain0'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_stain0",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'stain1'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_stain1",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'stain2'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_stain2",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:wear') == 'stain3'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_wall_stain3",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

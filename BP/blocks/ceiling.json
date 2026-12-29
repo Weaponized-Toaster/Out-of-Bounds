@@ -1,0 +1,178 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:ceiling",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:tile": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "stain1",
+          "stain2",
+          "crack",
+          "missing",
+          "vent"
+        ],
+        "backrooms:part": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_tile_a",
+          "render_method": "opaque"
+        },
+        "trim": {
+          "texture": "backrooms_trim",
+          "render_method": "opaque"
+        },
+        "plenum": {
+          "texture": "backrooms_plenum",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.backrooms_ceiling",
+        "bone_visibility": {
+          "tile": "!(q.block_state('backrooms:tile') == 'missing' || q.block_state('backrooms:tile') == 'vent')",
+          "vent": "q.block_state('backrooms:tile') == 'vent'",
+          "grid_w": "(q.block_state('backrooms:part') == 0 || q.block_state('backrooms:part') == 2)",
+          "grid_n": "(q.block_state('backrooms:part') == 0 || q.block_state('backrooms:part') == 1)",
+          "vent_w": "q.block_state('backrooms:tile') == 'vent' && (q.block_state('backrooms:part') == 0 || q.block_state('backrooms:part') == 2)",
+          "vent_e": "q.block_state('backrooms:tile') == 'vent' && (q.block_state('backrooms:part') == 1 || q.block_state('backrooms:part') == 3)",
+          "vent_n": "q.block_state('backrooms:tile') == 'vent' && (q.block_state('backrooms:part') == 0 || q.block_state('backrooms:part') == 1)",
+          "vent_s": "q.block_state('backrooms:tile') == 'vent' && (q.block_state('backrooms:part') == 2 || q.block_state('backrooms:part') == 3)"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('backrooms:tile') == 'b'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_tile_b",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            },
+            "plenum": {
+              "texture": "backrooms_plenum",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:tile') == 'c'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_tile_c",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            },
+            "plenum": {
+              "texture": "backrooms_plenum",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:tile') == 'd'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_tile_d",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            },
+            "plenum": {
+              "texture": "backrooms_plenum",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:tile') == 'stain1'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_tile_stain1",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            },
+            "plenum": {
+              "texture": "backrooms_plenum",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:tile') == 'stain2'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_tile_stain2",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            },
+            "plenum": {
+              "texture": "backrooms_plenum",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:tile') == 'crack'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_tile_crack",
+              "render_method": "opaque"
+            },
+            "trim": {
+              "texture": "backrooms_trim",
+              "render_method": "opaque"
+            },
+            "plenum": {
+              "texture": "backrooms_plenum",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

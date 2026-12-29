@@ -1,0 +1,115 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:thin_wall",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:low": [
+          false,
+          true
+        ],
+        "backrooms:glitch": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_wall_a",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:light_dampening": 15,
+      "minecraft:collision_box": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('backrooms:low')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_base_a",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:glitch') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_glitch1",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:glitch') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_glitch2",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:glitch') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_glitch3",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:glitch') == 1 && q.block_state('backrooms:low')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_glitch_base1",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:glitch') == 2 && q.block_state('backrooms:low')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_glitch_base2",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('backrooms:glitch') == 3 && q.block_state('backrooms:low')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_glitch_base3",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

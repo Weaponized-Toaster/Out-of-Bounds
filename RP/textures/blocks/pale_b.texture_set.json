@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "pale_b",
+    "heightmap": "pale_b_height",
+    "metalness_emissive_roughness": "pale_b_mer"
+  }
+}

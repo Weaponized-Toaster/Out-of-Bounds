@@ -1,0 +1,122 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "backrooms.hum": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/hum",
+          "volume": 0.55,
+          "is3D": false
+        }
+      ]
+    },
+    "backrooms.slip": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/slip",
+          "is3D": false
+        }
+      ]
+    },
+    "backrooms.fall": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/fall",
+          "is3D": false
+        }
+      ]
+    },
+    "backrooms.drag": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/drag",
+          "is3D": false
+        }
+      ]
+    },
+    "backrooms.ringing": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/ringing",
+          "is3D": false
+        }
+      ]
+    },
+    "backrooms.stand": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/stand",
+          "is3D": false
+        }
+      ]
+    },
+    "backrooms.silence": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/silence",
+          "stream": true
+        }
+      ]
+    },
+    "backrooms.home": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/music/game/piano2",
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "backrooms.piano": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/piano",
+          "volume": 0.7,
+          "stream": true
+        }
+      ],
+      "min_distance": 5.0,
+      "max_distance": 26.0
+    },
+    "backrooms.steps": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/steps"
+        }
+      ],
+      "min_distance": 6.0,
+      "max_distance": 32.0
+    },
+    "backrooms.thud": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/thud"
+        }
+      ],
+      "min_distance": 6.0,
+      "max_distance": 48.0
+    },
+    "backrooms.tick": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/backrooms/tick",
+          "volume": 0.7
+        }
+      ],
+      "min_distance": 3.0,
+      "max_distance": 20.0
+    }
+  }
+}

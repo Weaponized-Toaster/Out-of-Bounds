@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "light_green",
+    "heightmap": "light_green_height",
+    "metalness_emissive_roughness": "light_green_mer"
+  }
+}

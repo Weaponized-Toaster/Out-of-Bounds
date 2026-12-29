@@ -1,0 +1,350 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.backrooms_light_b",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "all",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0.5,
+                -8
+              ],
+              "size": [
+                16,
+                1.5,
+                16
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    224
+                  ],
+                  "uv_size": [
+                    256,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    224
+                  ],
+                  "uv_size": [
+                    256,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    224
+                  ],
+                  "uv_size": [
+                    256,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    224
+                  ],
+                  "uv_size": [
+                    256,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    256,
+                    256
+                  ],
+                  "material_instance": "trim"
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    256,
+                    256
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -8,
+                -0.5,
+                -8
+              ],
+              "size": [
+                1,
+                1.5,
+                16
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    240,
+                    232.0
+                  ],
+                  "uv_size": [
+                    16,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "south": {
+                  "uv": [
+                    240,
+                    232.0
+                  ],
+                  "uv_size": [
+                    16,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    232.0
+                  ],
+                  "uv_size": [
+                    256,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    232.0
+                  ],
+                  "uv_size": [
+                    256,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "up": {
+                  "uv": [
+                    240,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    256
+                  ],
+                  "material_instance": "trim"
+                },
+                "down": {
+                  "uv": [
+                    240,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    256
+                  ],
+                  "material_instance": "trim"
+                }
+              }
+            },
+            {
+              "origin": [
+                -7,
+                -0.5,
+                -8
+              ],
+              "size": [
+                15,
+                1.5,
+                1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    232.0
+                  ],
+                  "uv_size": [
+                    240,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    232.0
+                  ],
+                  "uv_size": [
+                    240,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    232.0
+                  ],
+                  "uv_size": [
+                    16,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    232.0
+                  ],
+                  "uv_size": [
+                    16,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    240,
+                    16
+                  ],
+                  "material_instance": "trim"
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    240,
+                    16
+                  ],
+                  "material_instance": "trim"
+                }
+              }
+            },
+            {
+              "origin": [
+                -7,
+                -0.5,
+                7
+              ],
+              "size": [
+                15,
+                1.5,
+                1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    232.0
+                  ],
+                  "uv_size": [
+                    240,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    232.0
+                  ],
+                  "uv_size": [
+                    240,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "east": {
+                  "uv": [
+                    240,
+                    232.0
+                  ],
+                  "uv_size": [
+                    16,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "west": {
+                  "uv": [
+                    240,
+                    232.0
+                  ],
+                  "uv_size": [
+                    16,
+                    24.0
+                  ],
+                  "material_instance": "trim"
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    240
+                  ],
+                  "uv_size": [
+                    240,
+                    16
+                  ],
+                  "material_instance": "trim"
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    240
+                  ],
+                  "uv_size": [
+                    240,
+                    16
+                  ],
+                  "material_instance": "trim"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

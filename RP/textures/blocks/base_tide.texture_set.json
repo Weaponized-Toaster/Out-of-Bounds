@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "base_tide",
+    "heightmap": "base_tide_height",
+    "metalness_emissive_roughness": "base_tide_mer"
+  }
+}

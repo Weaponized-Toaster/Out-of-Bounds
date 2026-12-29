@@ -1,0 +1,686 @@
+{
+  "resource_pack_name": "backrooms",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "backrooms_wall_a": {
+      "textures": "textures/blocks/wall_a"
+    },
+    "backrooms_wall_b": {
+      "textures": "textures/blocks/wall_b"
+    },
+    "backrooms_wall_c": {
+      "textures": "textures/blocks/wall_c"
+    },
+    "backrooms_wall_bubble": {
+      "textures": "textures/blocks/wall_bubble"
+    },
+    "backrooms_wall_ghost": {
+      "textures": "textures/blocks/wall_ghost"
+    },
+    "backrooms_wall_scuff": {
+      "textures": "textures/blocks/wall_scuff"
+    },
+    "backrooms_wall_crack": {
+      "textures": "textures/blocks/wall_crack"
+    },
+    "backrooms_wall_stain0": {
+      "textures": "textures/blocks/wall_stain0"
+    },
+    "backrooms_wall_stain1": {
+      "textures": "textures/blocks/wall_stain1"
+    },
+    "backrooms_wall_stain2": {
+      "textures": "textures/blocks/wall_stain2"
+    },
+    "backrooms_wall_stain3": {
+      "textures": "textures/blocks/wall_stain3"
+    },
+    "backrooms_base_a": {
+      "textures": "textures/blocks/base_a"
+    },
+    "backrooms_glitch1": {
+      "textures": "textures/blocks/glitch1"
+    },
+    "backrooms_glitch_base1": {
+      "textures": "textures/blocks/glitch_base1"
+    },
+    "backrooms_glitch2": {
+      "textures": "textures/blocks/glitch2"
+    },
+    "backrooms_glitch_base2": {
+      "textures": "textures/blocks/glitch_base2"
+    },
+    "backrooms_glitch3": {
+      "textures": "textures/blocks/glitch3"
+    },
+    "backrooms_glitch_base3": {
+      "textures": "textures/blocks/glitch_base3"
+    },
+    "backrooms_base_b": {
+      "textures": "textures/blocks/base_b"
+    },
+    "backrooms_base_tide": {
+      "textures": "textures/blocks/base_tide"
+    },
+    "backrooms_manila_wall": {
+      "textures": "textures/blocks/manila_wall"
+    },
+    "backrooms_pale_a": {
+      "textures": "textures/blocks/pale_a"
+    },
+    "backrooms_pale_b": {
+      "textures": "textures/blocks/pale_b"
+    },
+    "backrooms_pale_stain": {
+      "textures": "textures/blocks/pale_stain"
+    },
+    "backrooms_pale_base": {
+      "textures": "textures/blocks/pale_base"
+    },
+    "backrooms_skirting": {
+      "textures": "textures/blocks/skirting"
+    },
+    "backrooms_paint": {
+      "textures": "textures/blocks/paint"
+    },
+    "backrooms_paint_up": {
+      "textures": "textures/blocks/paint_up"
+    },
+    "backrooms_carpet": {
+      "textures": "textures/blocks/carpet"
+    },
+    "backrooms_carpet_damp_1": {
+      "textures": "textures/blocks/carpet_damp_1"
+    },
+    "backrooms_carpet_damp_2": {
+      "textures": "textures/blocks/carpet_damp_2"
+    },
+    "backrooms_carpet_damp_3": {
+      "textures": "textures/blocks/carpet_damp_3"
+    },
+    "backrooms_carpet_damp_4": {
+      "textures": "textures/blocks/carpet_damp_4"
+    },
+    "backrooms_carpet_damp_5": {
+      "textures": "textures/blocks/carpet_damp_5"
+    },
+    "backrooms_carpet_damp_6": {
+      "textures": "textures/blocks/carpet_damp_6"
+    },
+    "backrooms_carpet_damp_7": {
+      "textures": "textures/blocks/carpet_damp_7"
+    },
+    "backrooms_carpet_damp_8": {
+      "textures": "textures/blocks/carpet_damp_8"
+    },
+    "backrooms_carpet_damp_9": {
+      "textures": "textures/blocks/carpet_damp_9"
+    },
+    "backrooms_carpet_damp_10": {
+      "textures": "textures/blocks/carpet_damp_10"
+    },
+    "backrooms_carpet_damp_11": {
+      "textures": "textures/blocks/carpet_damp_11"
+    },
+    "backrooms_carpet_damp_12": {
+      "textures": "textures/blocks/carpet_damp_12"
+    },
+    "backrooms_carpet_damp_13": {
+      "textures": "textures/blocks/carpet_damp_13"
+    },
+    "backrooms_carpet_damp_14": {
+      "textures": "textures/blocks/carpet_damp_14"
+    },
+    "backrooms_carpet_damp_15": {
+      "textures": "textures/blocks/carpet_damp_15"
+    },
+    "backrooms_carpet_soaked_10000": {
+      "textures": "textures/blocks/carpet_soaked_10000"
+    },
+    "backrooms_carpet_soaked_10001": {
+      "textures": "textures/blocks/carpet_soaked_10001"
+    },
+    "backrooms_carpet_soaked_20000": {
+      "textures": "textures/blocks/carpet_soaked_20000"
+    },
+    "backrooms_carpet_soaked_20001": {
+      "textures": "textures/blocks/carpet_soaked_20001"
+    },
+    "backrooms_carpet_soaked_01000": {
+      "textures": "textures/blocks/carpet_soaked_01000"
+    },
+    "backrooms_carpet_soaked_01001": {
+      "textures": "textures/blocks/carpet_soaked_01001"
+    },
+    "backrooms_carpet_soaked_11000": {
+      "textures": "textures/blocks/carpet_soaked_11000"
+    },
+    "backrooms_carpet_soaked_11001": {
+      "textures": "textures/blocks/carpet_soaked_11001"
+    },
+    "backrooms_carpet_soaked_21000": {
+      "textures": "textures/blocks/carpet_soaked_21000"
+    },
+    "backrooms_carpet_soaked_21001": {
+      "textures": "textures/blocks/carpet_soaked_21001"
+    },
+    "backrooms_carpet_soaked_02000": {
+      "textures": "textures/blocks/carpet_soaked_02000"
+    },
+    "backrooms_carpet_soaked_02001": {
+      "textures": "textures/blocks/carpet_soaked_02001"
+    },
+    "backrooms_carpet_soaked_12000": {
+      "textures": "textures/blocks/carpet_soaked_12000"
+    },
+    "backrooms_carpet_soaked_12001": {
+      "textures": "textures/blocks/carpet_soaked_12001"
+    },
+    "backrooms_carpet_soaked_22000": {
+      "textures": "textures/blocks/carpet_soaked_22000"
+    },
+    "backrooms_carpet_soaked_22001": {
+      "textures": "textures/blocks/carpet_soaked_22001"
+    },
+    "backrooms_carpet_soaked_00100": {
+      "textures": "textures/blocks/carpet_soaked_00100"
+    },
+    "backrooms_carpet_soaked_00101": {
+      "textures": "textures/blocks/carpet_soaked_00101"
+    },
+    "backrooms_carpet_soaked_10100": {
+      "textures": "textures/blocks/carpet_soaked_10100"
+    },
+    "backrooms_carpet_soaked_10101": {
+      "textures": "textures/blocks/carpet_soaked_10101"
+    },
+    "backrooms_carpet_soaked_20100": {
+      "textures": "textures/blocks/carpet_soaked_20100"
+    },
+    "backrooms_carpet_soaked_20101": {
+      "textures": "textures/blocks/carpet_soaked_20101"
+    },
+    "backrooms_carpet_soaked_01100": {
+      "textures": "textures/blocks/carpet_soaked_01100"
+    },
+    "backrooms_carpet_soaked_01101": {
+      "textures": "textures/blocks/carpet_soaked_01101"
+    },
+    "backrooms_carpet_soaked_11100": {
+      "textures": "textures/blocks/carpet_soaked_11100"
+    },
+    "backrooms_carpet_soaked_11101": {
+      "textures": "textures/blocks/carpet_soaked_11101"
+    },
+    "backrooms_carpet_soaked_21100": {
+      "textures": "textures/blocks/carpet_soaked_21100"
+    },
+    "backrooms_carpet_soaked_21101": {
+      "textures": "textures/blocks/carpet_soaked_21101"
+    },
+    "backrooms_carpet_soaked_02100": {
+      "textures": "textures/blocks/carpet_soaked_02100"
+    },
+    "backrooms_carpet_soaked_02101": {
+      "textures": "textures/blocks/carpet_soaked_02101"
+    },
+    "backrooms_carpet_soaked_12100": {
+      "textures": "textures/blocks/carpet_soaked_12100"
+    },
+    "backrooms_carpet_soaked_12101": {
+      "textures": "textures/blocks/carpet_soaked_12101"
+    },
+    "backrooms_carpet_soaked_22100": {
+      "textures": "textures/blocks/carpet_soaked_22100"
+    },
+    "backrooms_carpet_soaked_22101": {
+      "textures": "textures/blocks/carpet_soaked_22101"
+    },
+    "backrooms_carpet_soaked_00200": {
+      "textures": "textures/blocks/carpet_soaked_00200"
+    },
+    "backrooms_carpet_soaked_00201": {
+      "textures": "textures/blocks/carpet_soaked_00201"
+    },
+    "backrooms_carpet_soaked_10200": {
+      "textures": "textures/blocks/carpet_soaked_10200"
+    },
+    "backrooms_carpet_soaked_10201": {
+      "textures": "textures/blocks/carpet_soaked_10201"
+    },
+    "backrooms_carpet_soaked_20200": {
+      "textures": "textures/blocks/carpet_soaked_20200"
+    },
+    "backrooms_carpet_soaked_20201": {
+      "textures": "textures/blocks/carpet_soaked_20201"
+    },
+    "backrooms_carpet_soaked_01200": {
+      "textures": "textures/blocks/carpet_soaked_01200"
+    },
+    "backrooms_carpet_soaked_01201": {
+      "textures": "textures/blocks/carpet_soaked_01201"
+    },
+    "backrooms_carpet_soaked_11200": {
+      "textures": "textures/blocks/carpet_soaked_11200"
+    },
+    "backrooms_carpet_soaked_11201": {
+      "textures": "textures/blocks/carpet_soaked_11201"
+    },
+    "backrooms_carpet_soaked_21200": {
+      "textures": "textures/blocks/carpet_soaked_21200"
+    },
+    "backrooms_carpet_soaked_21201": {
+      "textures": "textures/blocks/carpet_soaked_21201"
+    },
+    "backrooms_carpet_soaked_02200": {
+      "textures": "textures/blocks/carpet_soaked_02200"
+    },
+    "backrooms_carpet_soaked_02201": {
+      "textures": "textures/blocks/carpet_soaked_02201"
+    },
+    "backrooms_carpet_soaked_12200": {
+      "textures": "textures/blocks/carpet_soaked_12200"
+    },
+    "backrooms_carpet_soaked_12201": {
+      "textures": "textures/blocks/carpet_soaked_12201"
+    },
+    "backrooms_carpet_soaked_22200": {
+      "textures": "textures/blocks/carpet_soaked_22200"
+    },
+    "backrooms_carpet_soaked_22201": {
+      "textures": "textures/blocks/carpet_soaked_22201"
+    },
+    "backrooms_carpet_soaked_00010": {
+      "textures": "textures/blocks/carpet_soaked_00010"
+    },
+    "backrooms_carpet_soaked_00011": {
+      "textures": "textures/blocks/carpet_soaked_00011"
+    },
+    "backrooms_carpet_soaked_10010": {
+      "textures": "textures/blocks/carpet_soaked_10010"
+    },
+    "backrooms_carpet_soaked_10011": {
+      "textures": "textures/blocks/carpet_soaked_10011"
+    },
+    "backrooms_carpet_soaked_20010": {
+      "textures": "textures/blocks/carpet_soaked_20010"
+    },
+    "backrooms_carpet_soaked_20011": {
+      "textures": "textures/blocks/carpet_soaked_20011"
+    },
+    "backrooms_carpet_soaked_01010": {
+      "textures": "textures/blocks/carpet_soaked_01010"
+    },
+    "backrooms_carpet_soaked_01011": {
+      "textures": "textures/blocks/carpet_soaked_01011"
+    },
+    "backrooms_carpet_soaked_11010": {
+      "textures": "textures/blocks/carpet_soaked_11010"
+    },
+    "backrooms_carpet_soaked_11011": {
+      "textures": "textures/blocks/carpet_soaked_11011"
+    },
+    "backrooms_carpet_soaked_21010": {
+      "textures": "textures/blocks/carpet_soaked_21010"
+    },
+    "backrooms_carpet_soaked_21011": {
+      "textures": "textures/blocks/carpet_soaked_21011"
+    },
+    "backrooms_carpet_soaked_02010": {
+      "textures": "textures/blocks/carpet_soaked_02010"
+    },
+    "backrooms_carpet_soaked_02011": {
+      "textures": "textures/blocks/carpet_soaked_02011"
+    },
+    "backrooms_carpet_soaked_12010": {
+      "textures": "textures/blocks/carpet_soaked_12010"
+    },
+    "backrooms_carpet_soaked_12011": {
+      "textures": "textures/blocks/carpet_soaked_12011"
+    },
+    "backrooms_carpet_soaked_22010": {
+      "textures": "textures/blocks/carpet_soaked_22010"
+    },
+    "backrooms_carpet_soaked_22011": {
+      "textures": "textures/blocks/carpet_soaked_22011"
+    },
+    "backrooms_carpet_soaked_00110": {
+      "textures": "textures/blocks/carpet_soaked_00110"
+    },
+    "backrooms_carpet_soaked_00111": {
+      "textures": "textures/blocks/carpet_soaked_00111"
+    },
+    "backrooms_carpet_soaked_10110": {
+      "textures": "textures/blocks/carpet_soaked_10110"
+    },
+    "backrooms_carpet_soaked_10111": {
+      "textures": "textures/blocks/carpet_soaked_10111"
+    },
+    "backrooms_carpet_soaked_20110": {
+      "textures": "textures/blocks/carpet_soaked_20110"
+    },
+    "backrooms_carpet_soaked_20111": {
+      "textures": "textures/blocks/carpet_soaked_20111"
+    },
+    "backrooms_carpet_soaked_01110": {
+      "textures": "textures/blocks/carpet_soaked_01110"
+    },
+    "backrooms_carpet_soaked_01111": {
+      "textures": "textures/blocks/carpet_soaked_01111"
+    },
+    "backrooms_carpet_soaked_11110": {
+      "textures": "textures/blocks/carpet_soaked_11110"
+    },
+    "backrooms_carpet_soaked_11111": {
+      "textures": "textures/blocks/carpet_soaked_11111"
+    },
+    "backrooms_carpet_soaked_21110": {
+      "textures": "textures/blocks/carpet_soaked_21110"
+    },
+    "backrooms_carpet_soaked_21111": {
+      "textures": "textures/blocks/carpet_soaked_21111"
+    },
+    "backrooms_carpet_soaked_02110": {
+      "textures": "textures/blocks/carpet_soaked_02110"
+    },
+    "backrooms_carpet_soaked_02111": {
+      "textures": "textures/blocks/carpet_soaked_02111"
+    },
+    "backrooms_carpet_soaked_12110": {
+      "textures": "textures/blocks/carpet_soaked_12110"
+    },
+    "backrooms_carpet_soaked_12111": {
+      "textures": "textures/blocks/carpet_soaked_12111"
+    },
+    "backrooms_carpet_soaked_22110": {
+      "textures": "textures/blocks/carpet_soaked_22110"
+    },
+    "backrooms_carpet_soaked_22111": {
+      "textures": "textures/blocks/carpet_soaked_22111"
+    },
+    "backrooms_carpet_soaked_00210": {
+      "textures": "textures/blocks/carpet_soaked_00210"
+    },
+    "backrooms_carpet_soaked_00211": {
+      "textures": "textures/blocks/carpet_soaked_00211"
+    },
+    "backrooms_carpet_soaked_10210": {
+      "textures": "textures/blocks/carpet_soaked_10210"
+    },
+    "backrooms_carpet_soaked_10211": {
+      "textures": "textures/blocks/carpet_soaked_10211"
+    },
+    "backrooms_carpet_soaked_20210": {
+      "textures": "textures/blocks/carpet_soaked_20210"
+    },
+    "backrooms_carpet_soaked_20211": {
+      "textures": "textures/blocks/carpet_soaked_20211"
+    },
+    "backrooms_carpet_soaked_01210": {
+      "textures": "textures/blocks/carpet_soaked_01210"
+    },
+    "backrooms_carpet_soaked_01211": {
+      "textures": "textures/blocks/carpet_soaked_01211"
+    },
+    "backrooms_carpet_soaked_11210": {
+      "textures": "textures/blocks/carpet_soaked_11210"
+    },
+    "backrooms_carpet_soaked_11211": {
+      "textures": "textures/blocks/carpet_soaked_11211"
+    },
+    "backrooms_carpet_soaked_21210": {
+      "textures": "textures/blocks/carpet_soaked_21210"
+    },
+    "backrooms_carpet_soaked_21211": {
+      "textures": "textures/blocks/carpet_soaked_21211"
+    },
+    "backrooms_carpet_soaked_02210": {
+      "textures": "textures/blocks/carpet_soaked_02210"
+    },
+    "backrooms_carpet_soaked_02211": {
+      "textures": "textures/blocks/carpet_soaked_02211"
+    },
+    "backrooms_carpet_soaked_12210": {
+      "textures": "textures/blocks/carpet_soaked_12210"
+    },
+    "backrooms_carpet_soaked_12211": {
+      "textures": "textures/blocks/carpet_soaked_12211"
+    },
+    "backrooms_carpet_soaked_22210": {
+      "textures": "textures/blocks/carpet_soaked_22210"
+    },
+    "backrooms_carpet_soaked_22211": {
+      "textures": "textures/blocks/carpet_soaked_22211"
+    },
+    "backrooms_carpet_soaked_00020": {
+      "textures": "textures/blocks/carpet_soaked_00020"
+    },
+    "backrooms_carpet_soaked_00021": {
+      "textures": "textures/blocks/carpet_soaked_00021"
+    },
+    "backrooms_carpet_soaked_10020": {
+      "textures": "textures/blocks/carpet_soaked_10020"
+    },
+    "backrooms_carpet_soaked_10021": {
+      "textures": "textures/blocks/carpet_soaked_10021"
+    },
+    "backrooms_carpet_soaked_20020": {
+      "textures": "textures/blocks/carpet_soaked_20020"
+    },
+    "backrooms_carpet_soaked_20021": {
+      "textures": "textures/blocks/carpet_soaked_20021"
+    },
+    "backrooms_carpet_soaked_01020": {
+      "textures": "textures/blocks/carpet_soaked_01020"
+    },
+    "backrooms_carpet_soaked_01021": {
+      "textures": "textures/blocks/carpet_soaked_01021"
+    },
+    "backrooms_carpet_soaked_11020": {
+      "textures": "textures/blocks/carpet_soaked_11020"
+    },
+    "backrooms_carpet_soaked_11021": {
+      "textures": "textures/blocks/carpet_soaked_11021"
+    },
+    "backrooms_carpet_soaked_21020": {
+      "textures": "textures/blocks/carpet_soaked_21020"
+    },
+    "backrooms_carpet_soaked_21021": {
+      "textures": "textures/blocks/carpet_soaked_21021"
+    },
+    "backrooms_carpet_soaked_02020": {
+      "textures": "textures/blocks/carpet_soaked_02020"
+    },
+    "backrooms_carpet_soaked_02021": {
+      "textures": "textures/blocks/carpet_soaked_02021"
+    },
+    "backrooms_carpet_soaked_12020": {
+      "textures": "textures/blocks/carpet_soaked_12020"
+    },
+    "backrooms_carpet_soaked_12021": {
+      "textures": "textures/blocks/carpet_soaked_12021"
+    },
+    "backrooms_carpet_soaked_22020": {
+      "textures": "textures/blocks/carpet_soaked_22020"
+    },
+    "backrooms_carpet_soaked_22021": {
+      "textures": "textures/blocks/carpet_soaked_22021"
+    },
+    "backrooms_carpet_soaked_00120": {
+      "textures": "textures/blocks/carpet_soaked_00120"
+    },
+    "backrooms_carpet_soaked_00121": {
+      "textures": "textures/blocks/carpet_soaked_00121"
+    },
+    "backrooms_carpet_soaked_10120": {
+      "textures": "textures/blocks/carpet_soaked_10120"
+    },
+    "backrooms_carpet_soaked_10121": {
+      "textures": "textures/blocks/carpet_soaked_10121"
+    },
+    "backrooms_carpet_soaked_20120": {
+      "textures": "textures/blocks/carpet_soaked_20120"
+    },
+    "backrooms_carpet_soaked_20121": {
+      "textures": "textures/blocks/carpet_soaked_20121"
+    },
+    "backrooms_carpet_soaked_01120": {
+      "textures": "textures/blocks/carpet_soaked_01120"
+    },
+    "backrooms_carpet_soaked_01121": {
+      "textures": "textures/blocks/carpet_soaked_01121"
+    },
+    "backrooms_carpet_soaked_11120": {
+      "textures": "textures/blocks/carpet_soaked_11120"
+    },
+    "backrooms_carpet_soaked_11121": {
+      "textures": "textures/blocks/carpet_soaked_11121"
+    },
+    "backrooms_carpet_soaked_21120": {
+      "textures": "textures/blocks/carpet_soaked_21120"
+    },
+    "backrooms_carpet_soaked_21121": {
+      "textures": "textures/blocks/carpet_soaked_21121"
+    },
+    "backrooms_carpet_soaked_02120": {
+      "textures": "textures/blocks/carpet_soaked_02120"
+    },
+    "backrooms_carpet_soaked_02121": {
+      "textures": "textures/blocks/carpet_soaked_02121"
+    },
+    "backrooms_carpet_soaked_12120": {
+      "textures": "textures/blocks/carpet_soaked_12120"
+    },
+    "backrooms_carpet_soaked_12121": {
+      "textures": "textures/blocks/carpet_soaked_12121"
+    },
+    "backrooms_carpet_soaked_22120": {
+      "textures": "textures/blocks/carpet_soaked_22120"
+    },
+    "backrooms_carpet_soaked_22121": {
+      "textures": "textures/blocks/carpet_soaked_22121"
+    },
+    "backrooms_carpet_soaked_00220": {
+      "textures": "textures/blocks/carpet_soaked_00220"
+    },
+    "backrooms_carpet_soaked_00221": {
+      "textures": "textures/blocks/carpet_soaked_00221"
+    },
+    "backrooms_carpet_soaked_10220": {
+      "textures": "textures/blocks/carpet_soaked_10220"
+    },
+    "backrooms_carpet_soaked_10221": {
+      "textures": "textures/blocks/carpet_soaked_10221"
+    },
+    "backrooms_carpet_soaked_20220": {
+      "textures": "textures/blocks/carpet_soaked_20220"
+    },
+    "backrooms_carpet_soaked_20221": {
+      "textures": "textures/blocks/carpet_soaked_20221"
+    },
+    "backrooms_carpet_soaked_01220": {
+      "textures": "textures/blocks/carpet_soaked_01220"
+    },
+    "backrooms_carpet_soaked_01221": {
+      "textures": "textures/blocks/carpet_soaked_01221"
+    },
+    "backrooms_carpet_soaked_11220": {
+      "textures": "textures/blocks/carpet_soaked_11220"
+    },
+    "backrooms_carpet_soaked_11221": {
+      "textures": "textures/blocks/carpet_soaked_11221"
+    },
+    "backrooms_carpet_soaked_21220": {
+      "textures": "textures/blocks/carpet_soaked_21220"
+    },
+    "backrooms_carpet_soaked_21221": {
+      "textures": "textures/blocks/carpet_soaked_21221"
+    },
+    "backrooms_carpet_soaked_02220": {
+      "textures": "textures/blocks/carpet_soaked_02220"
+    },
+    "backrooms_carpet_soaked_02221": {
+      "textures": "textures/blocks/carpet_soaked_02221"
+    },
+    "backrooms_carpet_soaked_12220": {
+      "textures": "textures/blocks/carpet_soaked_12220"
+    },
+    "backrooms_carpet_soaked_12221": {
+      "textures": "textures/blocks/carpet_soaked_12221"
+    },
+    "backrooms_tile_a": {
+      "textures": "textures/blocks/tile_a"
+    },
+    "backrooms_tile_b": {
+      "textures": "textures/blocks/tile_b"
+    },
+    "backrooms_tile_c": {
+      "textures": "textures/blocks/tile_c"
+    },
+    "backrooms_tile_d": {
+      "textures": "textures/blocks/tile_d"
+    },
+    "backrooms_tile_stain1": {
+      "textures": "textures/blocks/tile_stain1"
+    },
+    "backrooms_tile_stain2": {
+      "textures": "textures/blocks/tile_stain2"
+    },
+    "backrooms_tile_crack": {
+      "textures": "textures/blocks/tile_crack"
+    },
+    "backrooms_plenum": {
+      "textures": "textures/blocks/plenum"
+    },
+    "backrooms_trim": {
+      "textures": "textures/blocks/trim"
+    },
+    "backrooms_light_warm": {
+      "textures": "textures/blocks/light_warm"
+    },
+    "backrooms_light_cool": {
+      "textures": "textures/blocks/light_cool"
+    },
+    "backrooms_light_green": {
+      "textures": "textures/blocks/light_green"
+    },
+    "backrooms_light_off": {
+      "textures": "textures/blocks/light_off"
+    },
+    "backrooms_socket": {
+      "textures": "textures/blocks/socket"
+    },
+    "backrooms_boards": {
+      "textures": "textures/blocks/boards"
+    },
+    "backrooms_oak": {
+      "textures": "textures/blocks/oak"
+    },
+    "backrooms_oak_up": {
+      "textures": "textures/blocks/oak_up"
+    },
+    "backrooms_door_top": {
+      "textures": "textures/blocks/door_top"
+    },
+    "backrooms_door_low": {
+      "textures": "textures/blocks/door_low"
+    },
+    "backrooms_paper": {
+      "textures": "textures/blocks/paper"
+    },
+    "backrooms_fluid": {
+      "textures": "textures/blocks/fluid"
+    },
+    "backrooms_brass": {
+      "textures": "textures/blocks/brass"
+    },
+    "backrooms_radio": {
+      "textures": "textures/blocks/radio"
+    },
+    "backrooms_steel": {
+      "textures": "textures/blocks/steel"
+    }
+  }
+}

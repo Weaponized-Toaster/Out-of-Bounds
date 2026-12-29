@@ -1,0 +1,63 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:table",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:quarter": [
+          "nw",
+          "ne",
+          "sw",
+          "se"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_oak",
+          "render_method": "opaque"
+        },
+        "standing": {
+          "texture": "backrooms_oak_up",
+          "render_method": "opaque"
+        },
+        "trim": {
+          "texture": "backrooms_trim",
+          "render_method": "opaque"
+        },
+        "paper": {
+          "texture": "backrooms_paper",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.backrooms_table",
+        "bone_visibility": {
+          "nw": "q.block_state('backrooms:quarter') == 'nw'",
+          "ne": "q.block_state('backrooms:quarter') == 'ne'",
+          "sw": "q.block_state('backrooms:quarter') == 'sw'",
+          "se": "q.block_state('backrooms:quarter') == 'se'"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          14,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    }
+  }
+}

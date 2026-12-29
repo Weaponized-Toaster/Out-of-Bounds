@@ -1,0 +1,75 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:door_frame",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:side": [
+          "n",
+          "e",
+          "s",
+          "w"
+        ],
+        "backrooms:top": [
+          false,
+          true
+        ],
+        "backrooms:wood": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_paint",
+          "render_method": "opaque"
+        },
+        "standing": {
+          "texture": "backrooms_paint_up",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.backrooms_door_frame",
+        "bone_visibility": {
+          "n_low": "(q.block_state('backrooms:side') == 'n' || (q.block_state('backrooms:side') == 's' && q.block_state('backrooms:wood'))) && !q.block_state('backrooms:top')",
+          "n_top": "(q.block_state('backrooms:side') == 'n' || (q.block_state('backrooms:side') == 's' && q.block_state('backrooms:wood'))) && q.block_state('backrooms:top')",
+          "e_low": "(q.block_state('backrooms:side') == 'e' || (q.block_state('backrooms:side') == 'w' && q.block_state('backrooms:wood'))) && !q.block_state('backrooms:top')",
+          "e_top": "(q.block_state('backrooms:side') == 'e' || (q.block_state('backrooms:side') == 'w' && q.block_state('backrooms:wood'))) && q.block_state('backrooms:top')",
+          "s_low": "(q.block_state('backrooms:side') == 's' || (q.block_state('backrooms:side') == 'n' && q.block_state('backrooms:wood'))) && !q.block_state('backrooms:top')",
+          "s_top": "(q.block_state('backrooms:side') == 's' || (q.block_state('backrooms:side') == 'n' && q.block_state('backrooms:wood'))) && q.block_state('backrooms:top')",
+          "w_low": "(q.block_state('backrooms:side') == 'w' || (q.block_state('backrooms:side') == 'e' && q.block_state('backrooms:wood'))) && !q.block_state('backrooms:top')",
+          "w_top": "(q.block_state('backrooms:side') == 'w' || (q.block_state('backrooms:side') == 'e' && q.block_state('backrooms:wood'))) && q.block_state('backrooms:top')"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": false,
+      "minecraft:replaceable": {},
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('backrooms:wood')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "backrooms_oak",
+              "render_method": "opaque"
+            },
+            "standing": {
+              "texture": "backrooms_oak_up",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

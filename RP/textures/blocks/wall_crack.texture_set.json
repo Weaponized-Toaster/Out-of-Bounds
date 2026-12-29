@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "wall_crack",
+    "heightmap": "wall_crack_height",
+    "metalness_emissive_roughness": "wall_crack_mer"
+  }
+}

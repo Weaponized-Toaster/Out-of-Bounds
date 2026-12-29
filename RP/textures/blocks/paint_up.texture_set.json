@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "paint_up",
+    "heightmap": "paint_up_height",
+    "metalness_emissive_roughness": "paint_up_mer"
+  }
+}

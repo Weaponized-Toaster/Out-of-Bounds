@@ -1,0 +1,88 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "backrooms:moulding",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "backrooms:n": [
+          false,
+          true
+        ],
+        "backrooms:e": [
+          false,
+          true
+        ],
+        "backrooms:s": [
+          false,
+          true
+        ],
+        "backrooms:w": [
+          false,
+          true
+        ],
+        "backrooms:nw": [
+          false,
+          true
+        ],
+        "backrooms:ne": [
+          false,
+          true
+        ],
+        "backrooms:se": [
+          false,
+          true
+        ],
+        "backrooms:sw": [
+          false,
+          true
+        ],
+        "backrooms:top": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "backrooms_oak",
+          "render_method": "opaque"
+        },
+        "standing": {
+          "texture": "backrooms_oak_up",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.backrooms_moulding",
+        "bone_visibility": {
+          "n": "q.block_state('backrooms:n') && !q.block_state('backrooms:top')",
+          "top_n": "q.block_state('backrooms:n') && q.block_state('backrooms:top')",
+          "e": "q.block_state('backrooms:e') && !q.block_state('backrooms:top')",
+          "top_e": "q.block_state('backrooms:e') && q.block_state('backrooms:top')",
+          "s": "q.block_state('backrooms:s') && !q.block_state('backrooms:top')",
+          "top_s": "q.block_state('backrooms:s') && q.block_state('backrooms:top')",
+          "w": "q.block_state('backrooms:w') && !q.block_state('backrooms:top')",
+          "top_w": "q.block_state('backrooms:w') && q.block_state('backrooms:top')",
+          "nw": "q.block_state('backrooms:nw') && !q.block_state('backrooms:top')",
+          "top_nw": "q.block_state('backrooms:nw') && q.block_state('backrooms:top')",
+          "ne": "q.block_state('backrooms:ne') && !q.block_state('backrooms:top')",
+          "top_ne": "q.block_state('backrooms:ne') && q.block_state('backrooms:top')",
+          "se": "q.block_state('backrooms:se') && !q.block_state('backrooms:top')",
+          "top_se": "q.block_state('backrooms:se') && q.block_state('backrooms:top')",
+          "sw": "q.block_state('backrooms:sw') && !q.block_state('backrooms:top')",
+          "top_sw": "q.block_state('backrooms:sw') && q.block_state('backrooms:top')"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": false,
+      "minecraft:replaceable": {},
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false
+    }
+  }
+}

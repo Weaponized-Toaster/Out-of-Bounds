@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "boards",
+    "heightmap": "boards_height",
+    "metalness_emissive_roughness": "boards_mer"
+  }
+}
