@@ -78,6 +78,20 @@
         },
         {
           "type": "item",
+          "name": "backrooms:batteries",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
           "name": "minecraft:leather",
           "weight": 5,
           "functions": [
@@ -210,6 +224,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "item",
+          "name": "backrooms:flashlight",
+          "weight": 14
         },
         {
           "type": "item",

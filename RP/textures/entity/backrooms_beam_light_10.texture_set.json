@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "backrooms_beam_light_10",
+    "metalness_emissive_roughness": "backrooms_beam_light_10_mer"
+  }
+}

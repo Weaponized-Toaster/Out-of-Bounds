@@ -2,39 +2,41 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
+import { existsSync } from "node:fs";
 const src = `
 let tick=0; const jobs=[], loops=[]; export const h={}; export const errors=[];
 const sig=(n)=>({subscribe:(f)=>{h[n]=f}});
+export class MolangVariableMap{constructor(){this.v={}} setFloat(k,v){if(!Number.isFinite(v))throw new Error(k+" "+v);this.v[k]=v}}
 export class BlockVolume{constructor(a,b){this.a=a;this.b=b}}
 export const BlockPermutation={resolve:(t,s)=>{const p={typeId:t,s,getState:(k)=>s?.[k],getComponent:()=>undefined,withState:(k,v)=>BlockPermutation.resolve(t,{...s,[k]:v})};p.permutation=p;return p}};
-export const CameraShakeType={Rotational:"r"},CommandPermissionLevel={Any:0,Admin:2},CustomCommandParamType={Enum:"Enum",Boolean:"Boolean"},ItemStack=class{constructor(t){this.typeId=t} setLore(l){this.lore=l}},GameMode={Survival:"Survival",Adventure:"Adventure",Creative:"Creative",Spectator:"Spectator"},CustomCommandStatus={Success:0,Failure:1},EasingType={InOutSine:"InOutSine"},HudVisibility={Hide:0,Reset:1},InputPermissionCategory={Camera:1,Movement:2},EntityDamageCause={suffocation:"suffocation",fall:"fall",entityAttack:"entityAttack",projectile:"projectile"},EntityInitializationCause={Spawned:"Spawned",Born:"Born"};
+export const CameraShakeType={Rotational:"r"},CommandPermissionLevel={Any:0,Admin:2},CustomCommandParamType={Enum:"Enum",Boolean:"Boolean",Integer:"Integer",Float:"Float"},GraphicsMode={Deferred:"Deferred",Fancy:"Fancy"},ItemStack=class{constructor(t){this.typeId=t;this.amount=1;this.maxAmount=t.endsWith("flashlight")?1:16;this.charge={damage:9,maxDurability:120}} getComponent(){return this.charge} setDynamicProperty(k,v){this[k]=v} setLore(l){this.lore=l}},GameMode={Survival:"Survival",Adventure:"Adventure",Creative:"Creative",Spectator:"Spectator"},CustomCommandStatus={Success:0,Failure:1},EasingType={InOutSine:"InOutSine"},EquipmentSlot={Mainhand:"Mainhand",Offhand:"Offhand"},HudVisibility={Hide:0,Reset:1},InputPermissionCategory={Camera:1,Movement:2},EntityDamageCause={suffocation:"suffocation",fall:"fall",entityAttack:"entityAttack",projectile:"projectile"},EntityInitializationCause={Spawned:"Spawned",Born:"Born"};
 export class Mob{constructor(d,typeId,x,families,o={}){Object.assign(this,{dimension:d,typeId,location:{x,y:71,z:0},families,tags:[],nameTag:"",isValid:true},o);d.mobs.push(this)}
  matches(o){return !o.families||o.families.every((f)=>this.families.includes(f))} addTag(t){this.tags.push(t)} remove(){this.isValid=false;this.dimension.mobs.splice(this.dimension.mobs.indexOf(this),1)}}
 export const ran=[]; export class Dim{runCommand(c){ran.push(c);return {successCount:1}} mobs=[]; heightRange={min:-64,max:320}; slivers=[]; spawnParticle(id,l){this.slivers.push([id,l])} items=[]; spawnItem(i,l){this.items.push([i.typeId,l])}
- getBlockFromRay(o,v,{maxDistance}){for(let t=0;t<maxDistance;t+=.05){const l={x:Math.floor(o.x+v.x*t),y:Math.floor(o.y+v.y*t),z:Math.floor(o.z+v.z*t)},b=this.getBlock(l);if(b.typeId!=="minecraft:air"&&!/skirting|thin_wall|arch|door_frame/.test(b.typeId))return{block:{...b,location:l}}}}
+ getBlockFromRay(o,v,{maxDistance}){for(let t=0;t<maxDistance;t+=.05){const l={x:Math.floor(o.x+v.x*t),y:Math.floor(o.y+v.y*t),z:Math.floor(o.z+v.z*t)},b=this.getBlock(l);if(b.typeId!=="minecraft:air"&&!/skirting|thin_wall|arch|door_frame/.test(b.typeId))return{block:{...b,location:l},face:Math.abs(v.x)>.7?(v.x>0?"West":"East"):Math.abs(v.y)>.7?(v.y>0?"Down":"Up"):v.z>0?"North":"South",faceLocation:{x:.5,y:.5,z:.5}}}}
  getEntities(o){const w=o.volume,l=o.location;return this.mobs.filter((m)=>(!w||(m.location.x>=l.x&&m.location.x<=l.x+w.x+1&&m.location.z>=l.z&&m.location.z<=l.z+w.z+1))&&m.matches(o)&&!o.excludeTags?.some((t)=>m.tags.includes(t)))}
  getPlayers(o){return players.filter((p)=>p.dimension===this&&Math.hypot(p.location.x-o.location.x,p.location.y-o.location.y,p.location.z-o.location.z)<=o.maxDistance)}
  constructor(id){this.id=id;this.m=new Map()} isChunkLoaded(){return true}
  k(p){return p.x+","+p.y+","+p.z} getBlock(p){const b=this.m.get(this.k(p))??{typeId:"minecraft:air"},k=this.k(p),d=this;return b.typeId.startsWith("backrooms:")?Object.assign(Object.create(b),{typeId:b.typeId,permutation:b,setPermutation:(n)=>{d.log.push([k,b.typeId,n.typeId]);d.m.set(k,n)}}):b}
- log=[]; setBlockPermutation(p,b){this.log.push([this.k(p),this.getBlock(p).typeId,b.typeId]);this.m.set(this.k(p),b)} noises=[]; playSound(n){this.noises.push(n)} getBiome(){return {id:"test:biome"}} getTopmostBlock(p){return {location:{...p,y:70}}}
+ log=[]; setBlockPermutation(p,b){this.log.push([this.k(p),this.getBlock(p).typeId,b.typeId]);this.m.set(this.k(p),b)} noises=[]; playSound(n){this.noises.push(n)} getBiome(){return {id:"test:biome"}} models=0; spawnEntity(){this.models++;const e={isValid:true,teleport(){},setProperty:(k,v)=>{if(k==="backrooms:shape")(this.shapes??=new Set()).add(v)},remove:()=>{e.isValid=false;this.models--}};return e} getTopmostBlock(p){return {location:{...p,y:70}}}
  fillBlocks(v,b,o){const only=o?.blockFilter?.includeTypes;this.fills=(this.fills??0)+1;if(typeof b==="string")b={typeId:b};for(let x=v.a.x;x<=v.b.x;x++)for(let y=Math.max(v.a.y,56);y<=v.b.y;y++)for(let z=v.a.z;z<=v.b.z;z++){const k=x+","+y+","+z;if(!only||only.includes(this.m.get(k)?.typeId))this.m.set(k,b)}}}
 const dims={}; const props={};
 export class Player{constructor(){this.id="p";this.isValid=true;this.dimension=world.getDimension("minecraft:overworld");this.location={x:5,y:64,z:5};this.d={};this.fog=[];this.msgs=[];this.humming=0;
  this.locked=new Set();this.effects=new Set();this.hud=true;this.shots=[];this.fades=[];this.free=false;
  this.camera={addShake(){},fade:(f)=>this.fades.push([tick,f.fadeTime]),clear:()=>{this.free=false},setCamera:(n,o)=>{if(this.breakCamera)throw new Error('camera broke');this.free=true;this.shots.push(o)}};
- this.inputPermissions={setPermissionCategory:(c,on)=>on?this.locked.delete(c):this.locked.add(c)};this.onScreenDisplay={setHudVisibility:()=>{this.hud=false},resetHudElementsVisibility:()=>{this.hud=true}};this.fogSettings={push:(f)=>this.fog.push(f),remove:()=>{this.fog=[]}}}
+ this.inputPermissions={setPermissionCategory:(c,on)=>on?this.locked.delete(c):this.locked.add(c)};this.onScreenDisplay={setTitle:(t)=>{this.title=t},setActionBar:()=>{},setHudVisibility:()=>{this.hud=false},resetHudElementsVisibility:()=>{this.hud=true}};this.fogSettings={push:(f)=>this.fog.push(f),remove:()=>{this.fog=[]}}}
  sounds={};mode="Survival";deaths=0;view={x:1,y:0,z:0};
  playSound(id){if(id==="backrooms.hum")this.humming++;const me={level:1,on:true,stop:()=>{me.on=false;if(id==="backrooms.hum")this.humming--},fade:(t,v)=>{me.level=v},setVolume:(v)=>{me.level=v}};this.sounds[id]=me;return me}
  addEffect(e){this.effects.add(e)} removeEffect(e){this.effects.delete(e)} get normal(){return !this.free&&this.hud&&!this.locked.size&&!this.effects.size}
  getGameMode(){return this.mode} kill(){this.deaths++;return true} spawnParticle(id){this.dust=(this.dust??0)+(id==="backrooms:dust")} sendMessage(m){this.msgs.push(m)}
  getViewDirection(){return this.view} getDynamicProperty(k){return this.d[k]} setDynamicProperty(k,v){this.d[k]=v}
  music=[];bag=[];isFalling=false;playMusic(n){this.music=[n]} stopMusic(){this.music=[]} getHeadLocation(){return{...this.location,y:this.location.y+1.62}}
- getComponent(n){return n==="minecraft:inventory"?{container:{addItem:(i)=>{this.bag.push(i.typeId+":"+i.lore)}}}:undefined}
+ graphicsMode="Deferred";setPropertyOverrideForEntity(){} clearPropertyOverridesForEntity(){} getEffect(){} getComponent(n){return n==="minecraft:equippable"?{getEquipment:(s)=>s==="Mainhand"?this.held:undefined,setEquipment(){}}:n==="minecraft:inventory"?{container:{addItem:(i)=>{this.bag.push(i.typeId+":"+i.lore)}}}:undefined}
  teleport(l,o){this.location=l;this.yaw=o?.rotation?.y;if(o?.dimension)this.dimension=o.dimension}}
 const areas=new Set(); export const players=[];
 export const world={getDimension:(i)=>dims[i]??=new Dim(i),getAllPlayers:()=>players,getDynamicProperty:k=>props[k],setDynamicProperty:(k,v)=>{if(v===undefined)delete props[k];else props[k]=v},getDynamicPropertyIds:()=>Object.keys(props),
  getDefaultSpawnLocation:()=>({x:0,y:64,z:0}),getLootTableManager:()=>({getLootTable:(p)=>({path:p}),generateLootFromTable:(t)=>[{typeId:"loot:"+t.path},{typeId:"minecraft:diamond"}]}),tickingAreaManager:{hasTickingArea:i=>areas.has(i),removeTickingArea:i=>areas.delete(i),createTickingArea:async i=>{areas.add(i)}},areas,
- beforeEvents:{entityHurt:sig("hurt"),playerInteractWithBlock:sig("use")},afterEvents:{playerLeave:sig("leave"),playerPlaceBlock:sig("place"),playerBreakBlock:sig("break"),entitySpawn:sig("spawn"),itemCompleteUse:sig("consume")}};
+ beforeEvents:{entityHurt:sig("hurt"),playerInteractWithBlock:sig("use")},afterEvents:{playerLeave:sig("leave"),playerPlaceBlock:sig("place"),playerBreakBlock:sig("break"),entitySpawn:sig("spawn"),itemCompleteUse:sig("consume"),itemUse:sig("itemUse")}};
 export const system={get currentTick(){return tick},beforeEvents:{startup:sig("startup")},run:f=>jobs.push([tick+1,f]),runTimeout:(f,n)=>jobs.push([tick+n,f]),waitTicks:n=>new Promise(r=>jobs.push([tick+n,r])),runInterval:f=>loops.push(f)};
 export async function advance(n){for(let i=0;i<n;i++){tick++;for(let k=jobs.length-1;k>=0;k--)if(jobs[k][0]<=tick)jobs.splice(k,1)[0][1]();loops.forEach(f=>f());await new Promise(r=>setImmediate(r))}}
 `;
@@ -45,7 +47,10 @@ const make=(kind)=>(b,p)=>new Proxy({},{get:(_,m)=>(v)=>{const k=kind+m.replace(
 export const getPlayerLighting=make("L."),getPlayerColorGrading=make("G.");`;
 const gfxUrl = "data:text/javascript," + encodeURIComponent(gfx);
 const url = "data:text/javascript," + encodeURIComponent(src);
-registerHooks({ resolve: (s, c, next) => (s === "@minecraft/server" ? { url, shortCircuit: true } : s === "@minecraft/server-graphics" ? { url: gfxUrl, shortCircuit: true } : next(s, c)) });
+const uiUrl = "data:text/javascript," + encodeURIComponent(`export const shown=[]; export const answers=[];
+export class ActionFormData{constructor(){this.buttons=[]} title(t){this.t=t;return this} body(b){this.b=b;return this} button(text,icon){this.buttons.push([text,icon]);return this}
+ async show(p){shown.push(this);const a=answers.shift();return a===undefined?{canceled:true}:{canceled:false,selection:a<0?this.buttons.length+a:a}}}`);
+registerHooks({ resolve: (s, c, next) => (s === "@minecraft/server" ? { url, shortCircuit: true } : s === "@minecraft/server-graphics" ? { url: gfxUrl, shortCircuit: true } : s === "@minecraft/server-ui" ? { url: uiUrl, shortCircuit: true } : next(s, c)) });
 test("suffocate in, explore, leave", async () => {
   const errors = []; console.error = (m) => errors.push(m);
   const mc = await import("@minecraft/server");
@@ -56,7 +61,7 @@ test("suffocate in, explore, leave", async () => {
   assert.deepEqual(dimensions, ["backrooms:level_0"]);
   const p = new mc.Player(); mc.players.push(p);
   await mc.advance(5); assert.equal(p.humming, 0);
-  const hit = { hurtEntity: p, cancel: false, damageSource: { cause: "suffocation" } }; mc.h.hurt(hit); assert.ok(hit.cancel);
+  const hit = { hurtEntity: p, cancel: false, damageSource: { cause: "suffocation" } }; mc.h.hurt(hit); assert.ok(hit.cancel); for (const [typeId, saved] of [["backrooms:beam_light", true], ["minecraft:pig", false]]) { const e = { hurtEntity: { typeId }, cancel: false, damageSource: { cause: "suffocation" } }; mc.h.hurt(e); assert.equal(e.cancel, saved, typeId); }
   await mc.advance(80);
   assert.equal(p.dimension.id, "backrooms:level_0"); assert.equal(p.humming, 1); assert.equal(p.fog.length, 1);
   assert.equal(looks.get("L.SunIlluminance"), 0); assert.equal(looks.size, 9);
@@ -117,7 +122,17 @@ test("suffocate in, explore, leave", async () => {
   assert.equal([...p.dimension.m.values()].filter((b) => b.s?.["backrooms:open"]).length, 0); assert.ok(!(await click(Math.floor(outside.x), 64, Math.floor(outside.z))), "other blocks are left alone");
   p.location = { ...outside, z: outside.z - 5 }; await mc.advance(3);
   assert.equal(areaHere(), "manila"); assert.equal(p.sounds["backrooms.hum"].level, 0); assert.equal(p.sounds["backrooms.piano"].level, 1);
-  const table = [...p.dimension.m].find(([, b]) => b.typeId === "backrooms:table")[0].split(",").map(Number); await click(...table); assert.equal(p.msgs.length, 1); p.msgs.length = 0;
+  const table = [...p.dimension.m].find(([, b]) => b.typeId === "backrooms:table")[0].split(",").map(Number); {
+    const { FOLDERS } = await import("../BP/scripts/papers.js"), { shown, answers } = await import("@minecraft/server-ui"), random = Math.random;
+    const visit = async (...clicks) => { shown.length = 0; answers.push(...clicks); await click(...table); await mc.advance(12); assert.equal(answers.length, 0); return shown.map((f) => f.b); };
+    try {
+      Math.random = () => 0.9; // nothing written underneath
+      for (const [n, { papers }] of FOLDERS.entries()) { const pages = await visit(n, 0, ...papers.slice(1).map(() => 0), -1, -1); // every paper in turn, back to the folder, back to the desk
+        assert.equal(pages.length, papers.length + 4); papers.forEach(([heading, text], k) => assert.ok(shown[2 + k].t.endsWith(heading) && pages[2 + k].includes(text) && pages[2 + k].includes("- unknown") === (n === 4), heading)); assert.ok(shown.every((f) => /^backrooms_(desk|folder|paper|note):/.test(f.t) && f.buttons.every(([, icon]) => existsSync(new URL(`../RP/${icon}.png`, import.meta.url))))); }
+      await visit(); await visit(); assert.equal(shown.length, 1, "closing it leaves the desk free");
+      const rare = /fill in those holes/; assert.equal(FOLDERS[4].papers.length, 11); assert.doesNotMatch(JSON.stringify(FOLDERS), rare);
+      Math.random = () => 0.004; assert.match((await visit(4, 0))[2], rare); assert.doesNotMatch((await visit(0, 0))[2], rare); Math.random = () => 0.006; assert.doesNotMatch((await visit(4, 0))[2], rare);
+    } finally { Math.random = random; } assert.equal(p.msgs.length, 0); }
   p.location = outside; await mc.advance(3); { const c = L.cellAt(seed(), Math.floor(outside.x), Math.floor(outside.z)); let exit = false; for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) for (const e of L.exitIn(seed(), c.i + a, c.j + b)) if (Math.hypot(e.x + .5 - outside.x, e.z + .5 - outside.z) < 20) exit = true; assert.ok(p.sounds["backrooms.hum"].level === 1 || exit && p.sounds["backrooms.hum"].level === .35, "the hum is back, softer if a way out is near"); } assert.equal(p.sounds["backrooms.piano"].level, 0.3);
   { let away = 60; while (L.radioAt(seed(), Math.floor(outside.x), Math.floor(outside.z + away))) away += 35; const s = L.safeSpot(seed(), Math.floor(outside.x), Math.floor(outside.z + away)); p.location = { x: s.x + 0.5, y: 65, z: s.z + 0.5 }; } await mc.advance(30); assert.ok(!p.sounds["backrooms.piano"].on, "out of earshot");
 
@@ -158,7 +173,10 @@ test("suffocate in, explore, leave", async () => {
   const spawn = (type, families, where, dim = p.dimension, cause = "Spawned") => { const m = new mc.Mob(dim, type, 0, families, where); mc.h.spawn({ entity: m, cause }); return m; };
   const hostile = ["zombie", "monster", "mob"], over = mc.world.getDimension("minecraft:overworld");
   assert.ok(!spawn("minecraft:zombie", hostile, far40).isValid && !spawn("minecraft:bat", ["bat", "mob"], far40).isValid);
-  const kept = [spawn("minecraft:zombie", hostile, near4), spawn("minecraft:item", [], far40), spawn("backrooms:thing", hostile, far40),
+  assert.ok(!spawn("minecraft:enderman", ["enderman", ...hostile], near4).isValid, "being close is no invitation");
+  const egg = () => mc.h.use({ player: p, block: { typeId: "backrooms:carpet", location: near4, dimension: p.dimension }, itemStack: { typeId: "minecraft:zombie_spawn_egg" }, isFirstEvent: true });
+  egg(); assert.ok(!spawn("minecraft:zombie", hostile, far40).isValid, "not from that far"); await mc.advance(11); assert.ok(!spawn("minecraft:zombie", hostile, near4).isValid, "not from an egg long ago"); egg();
+  const kept = [spawn("minecraft:zombie", hostile, near4), spawn("minecraft:zombie", hostile, { location: { ...p.location } }), spawn("minecraft:zombie", hostile, { ...far40, nameTag: "Ann" }), spawn("minecraft:item", [], far40), spawn("backrooms:thing", hostile, far40),
     spawn("minecraft:zombie", hostile, far40, over), new mc.Mob(p.dimension, "minecraft:zombie", 0, hostile, { ...far40, nameTag: "Bob" })];
   const leftover = new mc.Mob(p.dimension, "minecraft:creeper", 0, ["creeper", "monster", "mob"], far40);
   await mc.advance(41); assert.ok(!leftover.isValid, "old ones are swept up"); assert.ok(kept.every((m) => m.isValid));
@@ -216,12 +234,24 @@ test("suffocate in, explore, leave", async () => {
     back(); await mc.advance(600); if (!there()) { f.gone++; if (kind !== "crate" && d.log.some(([, , b]) => b === "backrooms:almond_bottle")) f.moved++; }
   }
   console.log("things:", JSON.stringify(fates)); for (const f of Object.values(fates)) assert.ok(f.tries >= 7 && f.gone >= f.tries - 2, JSON.stringify(fates)); assert.ok(fates.almond_water.moved >= 1);
+  p.bag.length = 0; for (const [name, n] of [["flashlight", 5], ["batteries", 99], ["almond_water"]]) commands["backrooms:gimme"]({ sourceEntity: p }, name, n); await mc.advance(1);
+  assert.deepEqual(p.bag.map((i) => i.split(":")[1]).sort(), ["almond_water", "batteries", "flashlight"]); assert.ok(p.bag.some((i) => /smells like almonds$/.test(i)));
   p.bag.length = 0; d.items.length = 0;
   for (const kind of ["almond_water", "crate"]) { let v; for (let n = 0; !v; n++) { const s = L.safeSpot(seed(), 50000 + n * 900, 50000), w = L.findArea(seed(), kind, s.x, s.z); if (w) v = w; } p.view = { x: 0, y: 1, z: 0 }; p.location = { x: v.x + .5, y: 65, z: v.z + .5 }; commands["backrooms:goto"]({ sourceEntity: p }, kind); await mc.advance(90);
     const at = [v.x + (v.yaw === -90 ? 1 : -1), v.z]; look(...at); assert.ok(await use(at[0], 65, at[1])); assert.equal(d.getBlock({ x: at[0], y: 65, z: at[1] }).typeId, "minecraft:air"); await mc.advance(20); }
   assert.ok(p.bag.length === 1 && /^backrooms:almond_water:.*smells like almonds$/.test(p.bag[0])); assert.deepEqual(d.items.map(([t]) => t), ["loot:backrooms/crate", "minecraft:diamond"]);
   mc.h.consume({ source: p, itemStack: { typeId: "backrooms:almond_water" } }); assert.ok(p.effects.has("regeneration")); p.effects.clear();
+  // By flashlight: only where it is dark, and nothing of it left when it is off.
+  p.view = { x: 0, y: -1, z: 0 }; const lamp = new mc.ItemStack("backrooms:flashlight"); lamp.getDynamicProperty = () => true; p.held = lamp;
+  const seen = []; const plain = p.spawnParticle; p.spawnParticle = (id, l, m) => { if (id.startsWith("backrooms:beam")) seen.push([id, m.v]); else plain.call(p, id, l, m); };
+  await go("rooms"); mc.h.itemUse({ source: p, itemStack: lamp }); await mc.advance(20); assert.equal(seen.length, 0, "no use in the light");
+  await go("blackout"); for (let n = 0; n < 8 && !seen.length; n++) await mc.advance(5); await mc.advance(10); assert.ok(seen.some(([s]) => s === "backrooms:beam_own")); assert.deepEqual(p.fog, ["backrooms:level_0_beam"]); assert.ok(looks.get("L.AmbientIlluminance") > 0 && looks.get("L.AmbientIlluminance") < .02, "a flashlight, not a lamp");
+  p.graphicsMode = "Fancy"; seen.length = 0; await mc.advance(2); const lights = seen.filter(([s]) => s === "backrooms:beam_light"); assert.ok(lights.length && lights.every(([, v]) => v["variable.layers"] === 1));
+  p.graphicsMode = "Deferred"; seen.length = 0; await mc.advance(3); assert.ok(seen.length && !seen.some(([s]) => s === "backrooms:beam_light" || s === "backrooms:beam_spot"), "solid black there"); assert.ok(p.dimension.models > 0); assert.ok(p.dimension.shapes.has(1), `the whole circle on an open floor, not ${[...p.dimension.shapes]}`);
+  for (const gone of ["beam", "beamsize", "beamtest", "beamdark", "beamboost", "beamedge", "beamgrey", "testcard"]) assert.ok(!commands["backrooms:" + gone], gone);
+  mc.h.itemUse({ source: p, itemStack: lamp }); await mc.advance(3); seen.length = 0; await mc.advance(10); assert.equal(seen.length, 0); assert.equal(p.dimension.models, 0); assert.equal(looks.get("L.AmbientIlluminance"), 0.002); assert.deepEqual(p.fog, ["backrooms:level_0_dark"]); p.held = undefined;
   p.view = { x: 1, y: 0, z: 0 };
+  p.spawnParticle = plain; p.msgs.length = 0;
   // Reset: the Manila Room you are in stays, block for block, with your things in it. Everything further away is another level.
   const put = (x, y, z, typeId) => d.m.set(`${x},${y},${z}`, { typeId, getComponent: () => ({}) });
   const around = (x, z) => { const [cx, cz] = [x >> 4, z >> 4], out = []; for (let a = (cx - 4) * 16; a < (cx + 5) * 16; a++) for (let b = (cz - 4) * 16; b < (cz + 5) * 16; b++) for (let y = 63; y < 72; y++) { const q = d.m.get(`${a},${y},${b}`); out.push((q?.typeId ?? "") + JSON.stringify(q?.s ?? "")); } return out; };

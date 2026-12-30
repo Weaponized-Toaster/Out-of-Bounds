@@ -4,6 +4,12 @@
   "texture_data": {
     "backrooms_almond_water": {
       "textures": "textures/items/almond_water"
+    },
+    "backrooms_flashlight": {
+      "textures": "textures/items/flashlight"
+    },
+    "backrooms_batteries": {
+      "textures": "textures/items/batteries"
     }
   }
 }

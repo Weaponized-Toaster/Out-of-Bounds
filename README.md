@@ -6,6 +6,8 @@ A Backrooms addon for **Minecraft: Bedrock Edition**, built one level at a time.
 
 Level 0 is available now: an endless maze of yellow rooms that rearranges itself when you are not looking. More levels are on the way.
 
+**[Download on CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/the-backrooms-out-of-bounds)** | **[Read the wiki](https://weaponized-toaster.github.io/Out-of-Bounds/)**
+
 - Needs Minecraft Bedrock **1.26.60 or newer**, with no experimental features
 - Best with **Vibrant Visuals**
 
@@ -19,6 +21,8 @@ Level 0 is available now: an endless maze of yellow rooms that rearranges itself
 | `RP` | Resource pack: textures, models, sounds and lighting |
 | `tools` | Python scripts that make the textures, blocks and sounds, and install or package the addon |
 | `tests` | Tests that run the addon's real scripts against a small imitation of the game |
+| `wiki` | The text of the wiki's pages. `python tools/wiki.py` turns it into the website |
+| `docs` | The finished wiki website |
 | `post` | Screenshots and the text for posting the addon |
 
 ## Building it

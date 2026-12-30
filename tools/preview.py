@@ -1,5 +1,6 @@
 """Ray-traces the real packs and layout: python tools/preview.py out.png SEED X Z YAW PITCH [HEIGHT] [FOV]
-LIT=1 in the environment shows dark places as if the lights were on. An approximation for checking shapes, textures and placement. Not how the game lights a scene."""
+LIT=1 in the environment shows dark places as if the lights were on. An approximation for checking shapes, textures and placement. Not how the game lights a scene.
+Pieces that are turned in their model, such as the folders on the table, are drawn straight."""
 import json, math, os, subprocess, sys
 import numpy as np
 from numba import njit, prange, set_num_threads

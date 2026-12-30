@@ -1,0 +1,15 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "backrooms:beam_light": {
+        "volume": 0.0,
+        "pitch": 1.0,
+        "events": {
+          "hurt": "",
+          "death": "",
+          "ambient": ""
+        }
+      }
+    }
+  }
+}

@@ -29,3 +29,5 @@ tile.backrooms:almond_bottle.name=Metal Bottle
 tile.backrooms:crate.name=Someone's Belongings
 tile.backrooms:debris.name=Fallen Ceiling Tile
 item.backrooms:almond_water=Almond Water
+item.backrooms:flashlight=Flashlight
+item.backrooms:batteries=Batteries

@@ -1,0 +1,73 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.backrooms.flashlight.first_main": {
+      "loop": true,
+      "bones": {
+        "flashlight": {
+          "position": [
+            -2.43,
+            4.59,
+            -3.68
+          ],
+          "rotation": [
+            67.49,
+            60.08,
+            -62.69
+          ]
+        }
+      }
+    },
+    "animation.backrooms.flashlight.first_off": {
+      "loop": true,
+      "bones": {
+        "flashlight": {
+          "position": [
+            -13.2,
+            2.4,
+            11.5
+          ],
+          "rotation": [
+            174.56,
+            -5.57,
+            180.0
+          ]
+        }
+      }
+    },
+    "animation.backrooms.flashlight.third_main": {
+      "loop": true,
+      "bones": {
+        "flashlight": {
+          "position": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "rotation": [
+            21.43,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.backrooms.flashlight.third_off": {
+      "loop": true,
+      "bones": {
+        "flashlight": {
+          "position": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "rotation": [
+            21.43,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

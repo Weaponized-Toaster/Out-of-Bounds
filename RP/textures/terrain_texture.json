@@ -670,6 +670,21 @@
     "backrooms_paper": {
       "textures": "textures/blocks/paper"
     },
+    "backrooms_folder_0": {
+      "textures": "textures/blocks/folder_0"
+    },
+    "backrooms_folder_1": {
+      "textures": "textures/blocks/folder_1"
+    },
+    "backrooms_folder_2": {
+      "textures": "textures/blocks/folder_2"
+    },
+    "backrooms_folder_3": {
+      "textures": "textures/blocks/folder_3"
+    },
+    "backrooms_folder_4": {
+      "textures": "textures/blocks/folder_4"
+    },
     "backrooms_fluid": {
       "textures": "textures/blocks/fluid"
     },

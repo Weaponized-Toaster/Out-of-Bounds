@@ -32,6 +32,26 @@
         "paper": {
           "texture": "backrooms_paper",
           "render_method": "opaque"
+        },
+        "folder_0": {
+          "texture": "backrooms_folder_0",
+          "render_method": "opaque"
+        },
+        "folder_1": {
+          "texture": "backrooms_folder_1",
+          "render_method": "opaque"
+        },
+        "folder_2": {
+          "texture": "backrooms_folder_2",
+          "render_method": "opaque"
+        },
+        "folder_3": {
+          "texture": "backrooms_folder_3",
+          "render_method": "opaque"
+        },
+        "folder_4": {
+          "texture": "backrooms_folder_4",
+          "render_method": "opaque"
         }
       },
       "minecraft:geometry": {

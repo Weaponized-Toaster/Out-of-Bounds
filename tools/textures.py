@@ -2,6 +2,7 @@
 import json, math
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
+import logo
 from PIL import Image, ImageDraw, ImageFilter
 
 SIZE = 512          # pixels per block face: 256, 512 or 1024
@@ -326,6 +327,12 @@ def manila():
             while x < (150 if n in (4, 9, 14) else 220):
                 w = rng.uniform(6, 26); d.line([(x*k, (y0 + rng.uniform(-1, 1))*k), ((x + w)*k, (y0 + rng.uniform(-1, 1))*k)], fill=190, width=int(3.4*k)); x += w + 6
     save("paper", tint(flat((232, 224, 200)) + (1.5 * grain(2, 8))[..., None], drawn(writing, .6), (.62, .60, .52)), .02 * grain(20, 90), .92)
+    card = flat((205, 168, 104)) * (1 + .025 * grain(1, 6) + .03 * grain(60, 250))[..., None]
+    for n, label in enumerate(logo.LABELS):
+        ink, sticker = (np.asarray(m) / 255 for m in logo.cover(label, N, (10.2, 7.8)))
+        edge = smooth(7, 3, np.minimum(np.minimum(X, 256 - X), np.minimum(Y, 256 - Y)))
+        front = card * (1 - sticker[..., None]) + flat((236, 229, 208)) * sticker[..., None]
+        save(f"folder_{n}", tint(tint(front, edge, (.22, .24, .28)), ink, (.74, .78, .82)), .03 * grain(20, 90) + .1 * sticker - .15 * edge, .88)
     save("fluid", flat(FLUID), .02 * grain(1, 4), .05)
     save("brass", flat((168, 132, 66)) + (3 * grain(20, 120))[..., None], .02 * grain(20, 120), .26)
 

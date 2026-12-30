@@ -101,8 +101,23 @@ def door(side, top, closed):
     knob = [] if top else [cube(*turned(side, b), "brass") for b in ((4, 13.5, 2, 5.5, 15, 3.5), (4, 13.25, 1.75, 4.25, 15.25, 3.75))]
     return [leaf, *knob]
 
+FOLDER = (10.2, 7.8)
+# What lies on the table, as if someone had been in a hurry: (x, z) from its middle, turned how far (degrees, anticlockwise), on top of how many others.
+FOLDERS = [(-7.2, -5.2, 24, 0), (5.6, -7.6, -13, 0), (-5.4, 7.2, -21, 0), (8.2, 3.4, 68, 0), (.6, .4, -38, 1)]
+SHEETS = [(-1.2, -9.6, 38), (2.6, 9.8, 12), (-10.6, 1.6, -64)]
+
+def lying(x, z, size, y, high, turn, mats, top):
+    """Something flat on the table: (the quarter its middle is in, the piece)."""
+    quarter = ("s" if z >= 0 else "n") + ("e" if x >= 0 else "w"); x, z = x % 16, z % 16; w, d = size
+    piece = {"origin": [8 - x - w / 2, y, z - d / 2 - 8], "size": [w, high, d], "pivot": [8 - x, y, z - 8], "rotation": [0, -turn, 0],
+             "uv": {f: {"uv": [0, 0], "uv_size": [16, 8], "material_instance": mats} for f in ALL}}
+    piece["uv"]["up"] = {"uv": [256, 256], "uv_size": [-256, -256], "material_instance": top}; return quarter, piece        # its lower edge faces south, before it is turned
+def desk():
+    out = [lying(x, z, (5.5, 7.2), 14 + .02 * n, .04, a, "trim", "paper") for n, (x, z, a) in enumerate(SHEETS)]
+    return out + [lying(x, z, FOLDER, 14.08 + .3 * on, .3, a, "trim", f"folder_{n}") for n, (x, z, a, on) in enumerate(FOLDERS)]
+
 def table(quarter):
-    """A quarter of an eight-sided table, two blocks across, with a cupboard under it and papers on top."""
+    """A quarter of an eight-sided table, two blocks across, with a cupboard under it and the folders of the M.E.G. on top."""
     def put(x0, y0, z0, x1, y1, z1, *a, **k):               # drawn as the north-west quarter: the middle is at 16, 16
         if "e" in quarter: x0, x1 = 16 - x1, 16 - x0
         if "s" in quarter: z0, z1 = 16 - z1, 16 - z0
@@ -115,8 +130,7 @@ def table(quarter):
         out.append(put(16 - (R + bend - (a + b) / 2), 12.5, 16 - b, 16, 14, 16 - a))
     out += [put(6, 0, 6, 16, 12.5, 16), put(7, 1.25, 5.625, 15.5, 11.5, 6), put(5.625, 1.25, 7, 6, 11.5, 15.5),
             put(13.75, 6, 5.25, 14.5, 7.5, 5.625, "trim"), put(5.25, 6, 13.75, 5.625, 7.5, 14.5, "trim")]
-    sheets = {"nw": ((5, 7, 10.5, 14.5), (10, 9, 15, 15.5)), "ne": ((7, 5, 12, 12), ), "sw": ((6, 9, 11.5, 15.5), (9.5, 5, 14.5, 11.5)), "se": ((8, 8, 13.5, 15), )}[quarter]
-    return out + [put(x0, 14 + .06 * n, z0, x1, 14.06 + .06 * n, z1, "paper", picture=("up",)) for n, (x0, z0, x1, z1) in enumerate(sheets)]
+    return out + [piece for q, piece in desk() if q == quarter]
 
 def radio():
     """An old wooden radio on a small table, in the north-west corner of its room (so it brings its own skirting)."""
@@ -231,7 +245,7 @@ BLOCKS = {                                                                   # n
     "radio": ("Radio", "wood", {**OPEN, "minecraft:collision_box": box(2, 2, 13, 16), "minecraft:selection_box": box(2, 2, 13, 16),
         "components": {**look("oak", "radio"), **shape("radio")}}),
     "table": ("Table", "wood", {**OPEN, "states": {"backrooms:quarter": ["nw", "ne", "sw", "se"]}, "minecraft:collision_box": box(0, 0, 16, 14),
-        "components": {**look("oak", "trim", "paper"), **shape("table", {q: state("quarter", q) for q in ("nw", "ne", "sw", "se")})}}),
+        "components": {**look("oak", "trim", "paper", *(f"folder_{n}" for n in range(len(FOLDERS)))), **shape("table", {q: state("quarter", q) for q in ("nw", "ne", "sw", "se")})}}),
     "chair": ("Chair", "wood", {**OPEN, "states": {"backrooms:side": ["w", "e"]}, "minecraft:collision_box": box(2, 2, 12, 9),
         "components": {**look("oak"), **shape("chair", {s: state("side", s) for s in "we"})}}),
     # Level with the carpet around it; feet sink one, two or three pixels in. Ankle deep, no more.

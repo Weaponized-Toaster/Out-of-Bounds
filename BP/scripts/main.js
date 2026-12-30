@@ -6,6 +6,10 @@ import { getPlayerColorGrading, getPlayerLighting } from "@minecraft/server-grap
 import {
   AREAS, BUILD, CEILING, FLOOR, PIT_DEPTH, areaAt, canShift, cellAt, cellCentre, chunkBoxes, columnAt, eras, exitIn, findArea, keyAt, lampKey, radioAt, safeSpot, shiftCell, startOver, thingIn, turns, wakeSpot,
 } from "./layout.js";
+import { showBeams } from "./beams.js";
+import { readDesk } from "./papers.js";
+import { MODEL } from "./walls.js";
+import { busy, dropLight, isShining, load, press, shine } from "./flashlight.js";
 
 const DIMENSION = "backrooms:level_0";
 const BUILD_RADIUS = 4; // chunks; fog hides everything past ~3
@@ -30,6 +34,9 @@ system.beforeEvents.startup.subscribe((event) => {
   registry.registerEnum("backrooms:area", AREAS);
   command("backrooms:goto", "Go to the closest area of a kind, or with true, the closest one nobody has explored", goTo,
     [{ name: "backrooms:area", type: CustomCommandParamType.Enum }], [{ name: "unexplored", type: CustomCommandParamType.Boolean }]);
+  registry.registerEnum("backrooms:item", ["flashlight", "batteries", "almond_water"]);
+  command("backrooms:gimme", "Get something that only exists in the Backrooms", giveOurs,
+    [{ name: "backrooms:item", type: CustomCommandParamType.Enum }], [{ name: "amount", type: CustomCommandParamType.Integer }]);
   command("backrooms:shift", "Make the rooms behind you rearrange now", shiftNow);
   command("backrooms:reset", "Replace Level 0 with a new one, for everyone, except right around each player", reset);
 });
@@ -383,6 +390,7 @@ function leave(player) {
 world.beforeEvents.entityHurt.subscribe(
   (event) => {
     const player = event.hurtEntity;
+    if (player.typeId === MODEL) event.cancel = true; // the light of a flashlight lies against walls, and sometimes in them
     if (!(player instanceof Player)) return;
     if (travelling.has(player.id) || dreaming.has(player.id)) {
       event.cancel = true;
@@ -498,6 +506,7 @@ function tear([i, j], amount) {
 /** @type {Map<string, {x: number, z: number, kind: string, noticed: boolean, stray?: boolean}>} known, by "x,z"; strays are bottles that have moved */
 const things = new Map();
 const MOST_STRAYS = 60;
+const SMELL = "\u00a7r\u00a75\u00a7osmells like almonds";
 const saveStrays = () => world.setDynamicProperty("backrooms:strays",
   JSON.stringify([...things].filter(([, { stray }]) => stray).slice(-MOST_STRAYS).map(([key, { x, z }]) => [key, { x, z }])));
 
@@ -566,6 +575,23 @@ function reappear(dimension, { x, z }) {
   }
 }
 
+/** Our items are hidden from the creative inventory, and /give did not offer them either. */
+function giveOurs(player, name, amount = 1) {
+  const item = new ItemStack(`backrooms:${name}`);
+  const most = item.maxAmount;
+  item.amount = Math.min(Math.max(amount, 1), most);
+  if (name === "almond_water") item.setLore([SMELL]);
+  if (name === "flashlight") load(item);
+  hand(player, item);
+}
+
+/** Into their inventory, or at their feet if it is full. */
+function hand(player, item) {
+  const bag = /** @type {import("@minecraft/server").EntityInventoryComponent | undefined} */ (player.getComponent("minecraft:inventory"));
+  const left = bag?.container ? bag.container.addItem(item) : item;
+  if (left) player.dimension.spawnItem(left, player.location);
+}
+
 /** Taking a bottle, or opening a box. */
 function take(player, { x, y, z }) {
   const there = player.dimension.getBlock({ x, y, z });
@@ -573,7 +599,8 @@ function take(player, { x, y, z }) {
   if (kind !== "backrooms:almond_bottle" && kind !== "backrooms:crate") return; // someone else was quicker
   const loot = kind === "backrooms:crate" ? world.getLootTableManager().getLootTable("backrooms/crate") : undefined;
   const found = loot ? world.getLootTableManager().generateLootFromTable(loot) ?? [] : kind === "backrooms:crate" ? [] : [new ItemStack("backrooms:almond_water")];
-  for (const item of found) if (item.typeId === "backrooms:almond_water") item.setLore(["\u00a7r\u00a75\u00a7osmells like almonds"]);
+  for (const item of found) if (item.typeId === "backrooms:almond_water") item.setLore([SMELL]);
+  for (const item of found) if (item.typeId === "backrooms:flashlight") load(item, 0.2 + Math.random() * 0.6); // someone has been using it
   if (!found.length) throw new Error("the crate has no loot");
   there.setPermutation(block("air"));
   forget(`${x},${z}`);
@@ -658,7 +685,8 @@ const MOODS = {
   pillars: { fog: "backrooms:level_0_open", look: [0.14, 0.82, 1.16, 0.96, 1, 0.97] }, // bigger, emptier
   holes: { fog: "backrooms:level_0_holes", look: [0.09, 0.84, 1.26, 0.98, 1, 0.94] }, // hard light, black pits
   manila: { fog: "backrooms:level_0", look: [0.19, 1.04, 1.06, 1.03, 1, 0.94] }, // warm: the one kind place
-  dark: { fog: "backrooms:level_0_dark", look: [0, 0.6, 1.4, 0.3, 0.33, 0.37] }, // next to nothing: feel your way
+  dark: { fog: "backrooms:level_0_dark", look: [0.002, 0.6, 1.4, 0.3, 0.33, 0.37] }, // next to nothing: feel your way. Not 0, so that a flashlight has something to brighten
+  beam: { fog: "backrooms:level_0_beam", look: [0.002, 0.9, 1.25, 0.8, 0.8, 0.78] }, // the same, by flashlight: it is no lamp, and only shows what it points at
 };
 const DRIFT = 0.06; // share of the remaining difference covered every other tick (about 3 seconds in all)
 const PLUNGE = 0.24; // the same, into a Blackout Zone: well under a second
@@ -668,6 +696,7 @@ function applyLook(player, area) {
   let state = looks.get(player.id);
   if (state && system.currentTick % 2) return;
   const mood = MOODS[area];
+  const pace = area === "beam" || state?.fog === MOODS.beam.fog ? 1 : area === "dark" ? PLUNGE : DRIFT; // a switch is a switch
   if (state?.fog !== mood.fog) {
     player.fogSettings.remove("backrooms");
     player.fogSettings.push(mood.fog, "backrooms");
@@ -686,7 +715,7 @@ function applyLook(player, area) {
   state.fog = mood.fog;
   const next = mood.look.map((goal, n) => {
     const now = state.look[n] ?? goal;
-    return Math.abs(goal - now) < 0.003 ? goal : now + (goal - now) * (area === "dark" ? PLUNGE : DRIFT);
+    return Math.abs(goal - now) < 0.003 ? goal : now + (goal - now) * pace;
   });
   if (next.every((value, n) => value === state.look[n])) return; // settled: nothing to send
   state.look = next;
@@ -1052,6 +1081,8 @@ function shiftNow(player) {
 // Dark, solid and endless: to the game this is a perfect cave, above the ceiling most of all. There
 // is no way to forbid spawning in one dimension, so vanilla mobs are taken away as they appear.
 const INVITED = "backrooms:invited";
+/** @type {Map<string, number>} */
+const hatching = new Map(); // player id -> when they last used a spawn egg
 
 /** Vanilla creatures only: never items, arrows, or anything this addon adds. */
 function isVanillaMob(entity) {
@@ -1060,8 +1091,10 @@ function isVanillaMob(entity) {
 
 world.afterEvents.entitySpawn.subscribe(({ entity, cause }) => {
   if (cause !== EntityInitializationCause.Spawned || !entity.isValid || entity.dimension.id !== DIMENSION || !isVanillaMob(entity)) return;
-  // Natural spawns keep well away from players, so one that appears close by was put there on purpose.
-  const byHand = entity.dimension.getPlayers({ location: entity.location, maxDistance: 14 }).length > 0;
+  // Being close to a player is no proof that somebody put it there: an enderman once got in that way. So it takes a spawn egg,
+  // used just now by somebody close by, a name, or appearing right on top of someone, which is what /summon does.
+  const close = (maxDistance) => entity.dimension.getPlayers({ location: entity.location, maxDistance });
+  const byHand = entity.nameTag || close(2).length || close(14).some((p) => system.currentTick - (hatching.get(p.id) ?? -Infinity) <= 10);
   if (byHand) entity.addTag(INVITED);
   else entity.remove();
 });
@@ -1074,22 +1107,6 @@ function sweep() {
 }
 
 // ---------- the Manila Room ----------
-const NOTES = [
-  "Pick one direction and keep to it. Do not trust the way back: it changes when you stop looking.",
-  "Arches stay where they are. If you have to rest, rest there.",
-  "Lights out? Follow the first glimmer. Mind the floor, it is wet. It is not water.",
-  "I fell in. I woke up sitting against a wall. Nobody here will say who carried me.",
-  "Do not leave things lying around out there. It notices. It moves the doors.",
-  "Heard a piano today where there was no radio. It got louder down one hallway. I was too scared to follow it. I think about that a lot.",
-  "If you see a bottle, keep your eyes on it until it is in your hand. Same with the boxes.",
-  "Hello to whoever comes next. You are not the only one. Leave something for them if you can.",
-];
-function readNote(player) {
-  const page = /** @type {number | undefined} */ (player.getDynamicProperty("backrooms:note")) ?? 0;
-  player.setDynamicProperty("backrooms:note", (page + 1) % NOTES.length);
-  player.sendMessage(`\u00a7o"${NOTES[page % NOTES.length]}"`);
-}
-
 /** Opens or closes one door, both halves of it. */
 function swing(dimension, { x, y, z }, half) {
   const low = half.getState("backrooms:top") ? y - 1 : y;
@@ -1104,9 +1121,14 @@ function swing(dimension, { x, y, z }, half) {
 // The "before" event hears every click. The "after" one only hears clicks the game itself has a use for.
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
   const { player, block: { typeId, location, dimension, permutation }, isFirstEvent } = event;
-  if (!["backrooms:door", "backrooms:table", "backrooms:almond_bottle", "backrooms:crate"].includes(typeId)) return;
+  if (event.itemStack?.typeId.endsWith("_spawn_egg")) hatching.set(player.id, system.currentTick);
+  if (!["backrooms:door", "backrooms:table", "backrooms:almond_bottle", "backrooms:crate"].includes(typeId)) {
+    if (isFirstEvent && typeId.startsWith("backrooms:")) system.run(() => press(player)); // pointing a flashlight at a wall
+    return;
+  }
+  busy(player);
   event.cancel = true; // so nothing in hand is placed or used instead
-  if (isFirstEvent) system.run(() => (typeId === "backrooms:door" ? swing(dimension, location, permutation) : typeId === "backrooms:table" ? readNote(player) : take(player, location)));
+  if (isFirstEvent) system.run(() => (typeId === "backrooms:door" ? swing(dimension, location, permutation) : typeId === "backrooms:table" ? readDesk(player) : take(player, location)));
 });
 
 /** A knock from somewhere behind you, never in view. */
@@ -1158,6 +1180,7 @@ async function flicker(player) {
 
 world.afterEvents.playerLeave.subscribe(({ playerId }) => {
   for (const map of [hums, pianos, quiet, nextNoise, nextShift, looks, falling, greeted, dreaming, nextSteps, homesick, steps]) map.delete(playerId);
+  dropLight(playerId);
 });
 
 // ---------- locator bar ----------
@@ -1196,6 +1219,7 @@ system.runInterval(() => {
       const inside = player.dimension.id === DIMENSION;
       if (inside !== hums.has(player.id)) (inside ? startAtmosphere : stopAtmosphere)(player);
       if (!inside) {
+        shine(player);
         ungroup(player);
         removeLook(player);
         if (player.dimension.id === "minecraft:overworld") stumble(player);
@@ -1208,6 +1232,7 @@ system.runInterval(() => {
       pits(player);
       const area = areaAt(seed(), Math.floor(player.location.x), Math.floor(player.location.z));
       soundscape(player, area);
+      shine(player, area === "dark" && !dreaming.has(player.id));
       radio(player, area);
       if (area !== "dark") dust(player);
       if (area !== "manila" && !dreaming.has(player.id)) distantNoise(player);
@@ -1215,9 +1240,14 @@ system.runInterval(() => {
       shiftDisturbed(player);
       if (!dreaming.has(player.id)) phantomSteps(player);
       if (Math.random() < FLICKER) flicker(player);
-      applyLook(player, area); // last: if it ever fails, everything above still ran
+      applyLook(player, isShining(player) ? "beam" : area); // last: if it ever fails, everything above still ran
     } catch (error) {
       if (String(error) !== lastError) console.error(`[Backrooms] ${(lastError = String(error))}`);
     }
+  }
+  try {
+    showBeams(players);
+  } catch (error) {
+    if (String(error) !== lastError) console.error(`[Backrooms] ${(lastError = String(error))}`);
   }
 }, 1);

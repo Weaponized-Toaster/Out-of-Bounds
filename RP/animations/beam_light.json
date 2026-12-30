@@ -1,0 +1,13 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.backrooms.beam_light": {
+      "loop": true,
+      "bones": {
+        "all": {
+          "scale": "q.property('backrooms:wide')"
+        }
+      }
+    }
+  }
+}

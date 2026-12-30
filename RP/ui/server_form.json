@@ -1,0 +1,1809 @@
+{
+  "namespace": "server_form",
+  "main_screen_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "backrooms_forms": {
+              "type": "panel",
+              "factory": {
+                "name": "server_form_factory",
+                "control_ids": {
+                  "long_form": "@server_form.backrooms_form"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "long_form": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": [
+          {
+            "binding_name": "#title_text"
+          },
+          {
+            "binding_type": "view",
+            "source_property_name": "((#title_text - 'backrooms_') = #title_text)",
+            "target_property_name": "#visible"
+          }
+        ]
+      }
+    ]
+  },
+  "backrooms_form": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "layer": 2,
+    "controls": [
+      {
+        "desk": {
+          "type": "panel",
+          "size": [
+            200,
+            200
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - 'backrooms_desk:') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "table": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_table",
+                "size": [
+                  200,
+                  200
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "close@common.close_button": {
+                "$close_button_offset": [
+                  4,
+                  -4
+                ],
+                "layer": 30
+              }
+            },
+            {
+              "folders": {
+                "type": "collection_panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "collection_name": "form_buttons",
+                "layer": 2,
+                "controls": [
+                  {
+                    "folder_0@common.button": {
+                      "collection_index": 0,
+                      "size": [
+                        46,
+                        38
+                      ],
+                      "offset": [
+                        -45.0,
+                        -32.5
+                      ],
+                      "layer": 2,
+                      "$pressed_button_name": "button.form_button_click",
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_0",
+                                  "size": [
+                                    90.5,
+                                    83.0
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_0_hover",
+                                  "size": [
+                                    90.5,
+                                    83.0
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    -1
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_0_hover",
+                                  "size": [
+                                    90.5,
+                                    83.0
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "folder_1@common.button": {
+                      "collection_index": 1,
+                      "size": [
+                        46,
+                        38
+                      ],
+                      "offset": [
+                        35.0,
+                        -47.5
+                      ],
+                      "layer": 2,
+                      "$pressed_button_name": "button.form_button_click",
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_1",
+                                  "size": [
+                                    85.0,
+                                    73.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_1_hover",
+                                  "size": [
+                                    85.0,
+                                    73.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    -1
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_1_hover",
+                                  "size": [
+                                    85.0,
+                                    73.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "folder_2@common.button": {
+                      "collection_index": 2,
+                      "size": [
+                        46,
+                        38
+                      ],
+                      "offset": [
+                        -33.75,
+                        45.0
+                      ],
+                      "layer": 2,
+                      "$pressed_button_name": "button.form_button_click",
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_2",
+                                  "size": [
+                                    89.0,
+                                    80.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_2_hover",
+                                  "size": [
+                                    89.0,
+                                    80.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    -1
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_2_hover",
+                                  "size": [
+                                    89.0,
+                                    80.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "folder_3@common.button": {
+                      "collection_index": 3,
+                      "size": [
+                        46,
+                        38
+                      ],
+                      "offset": [
+                        51.25,
+                        21.25
+                      ],
+                      "layer": 2,
+                      "$pressed_button_name": "button.form_button_click",
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_3",
+                                  "size": [
+                                    81.5,
+                                    89.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_3_hover",
+                                  "size": [
+                                    81.5,
+                                    89.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    -1
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_3_hover",
+                                  "size": [
+                                    81.5,
+                                    89.5
+                                  ],
+                                  "layer": 2,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "folder_4@common.button": {
+                      "collection_index": 4,
+                      "size": [
+                        46,
+                        38
+                      ],
+                      "offset": [
+                        3.75,
+                        2.5
+                      ],
+                      "layer": 6,
+                      "$pressed_button_name": "button.form_button_click",
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_4",
+                                  "size": [
+                                    93.0,
+                                    90.5
+                                  ],
+                                  "layer": 3,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_4_hover",
+                                  "size": [
+                                    93.0,
+                                    90.5
+                                  ],
+                                  "layer": 3,
+                                  "offset": [
+                                    0,
+                                    -1
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "folder": {
+                                  "type": "image",
+                                  "texture": "textures/ui/backrooms_folder_4_hover",
+                                  "size": [
+                                    93.0,
+                                    90.5
+                                  ],
+                                  "layer": 3,
+                                  "offset": [
+                                    0,
+                                    0
+                                  ]
+                                }
+                              },
+                              {
+                                "tag": {
+                                  "type": "image",
+                                  "texture": "textures/ui/Black",
+                                  "alpha": 0.8,
+                                  "size": [
+                                    "100%cm + 8px",
+                                    13
+                                  ],
+                                  "layer": 20,
+                                  "propagate_alpha": false,
+                                  "offset": [
+                                    0,
+                                    -26
+                                  ],
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "color": [
+                                          0.93,
+                                          0.9,
+                                          0.8
+                                        ],
+                                        "shadow": false,
+                                        "layer": 21,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "folder": {
+          "type": "panel",
+          "size": [
+            290,
+            194
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - 'backrooms_folder:') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "card": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_open_folder",
+                "size": [
+                  290,
+                  194
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "close@common.close_button": {
+                "$close_button_offset": [
+                  -6,
+                  10
+                ],
+                "layer": 30
+              }
+            },
+            {
+              "heading": {
+                "type": "label",
+                "text": "#text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 5,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#title_text - 'backrooms_folder:')",
+                    "target_property_name": "#text"
+                  }
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  16,
+                  90
+                ],
+                "size": [
+                  116,
+                  10
+                ]
+              }
+            },
+            {
+              "about": {
+                "type": "label",
+                "text": "#form_text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 5,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  16,
+                  106
+                ],
+                "size": [
+                  114,
+                  "default"
+                ]
+              }
+            },
+            {
+              "scroll@common.scrolling_panel": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$show_background": false,
+                "size": [
+                  128,
+                  154
+                ],
+                "offset": [
+                  153.0,
+                  28
+                ],
+                "$scrolling_content": "server_form.backrooms_rows",
+                "$scroll_size": [
+                  5,
+                  "100% - 4px"
+                ],
+                "$scrolling_pane_size": [
+                  "100%",
+                  "100%"
+                ],
+                "$scrolling_pane_offset": [
+                  0,
+                  0
+                ],
+                "$scroll_bar_right_padding_size": [
+                  0,
+                  0
+                ],
+                "layer": 4
+              }
+            }
+          ]
+        }
+      },
+      {
+        "paper": {
+          "type": "panel",
+          "size": [
+            196,
+            204
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - 'backrooms_paper:') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "paper": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_sheet",
+                "size": [
+                  196,
+                  204
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "close@common.close_button": {
+                "$close_button_offset": [
+                  -8,
+                  8
+                ],
+                "layer": 30
+              }
+            },
+            {
+              "heading": {
+                "type": "label",
+                "text": "#text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 5,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#title_text - 'backrooms_paper:')",
+                    "target_property_name": "#text"
+                  }
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  59,
+                  19
+                ],
+                "size": [
+                  116,
+                  10
+                ]
+              }
+            },
+            {
+              "scroll@common.scrolling_panel": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$show_background": false,
+                "size": [
+                  172,
+                  134
+                ],
+                "offset": [
+                  12,
+                  38
+                ],
+                "$scrolling_content": "server_form.backrooms_words",
+                "$scroll_size": [
+                  5,
+                  "100% - 4px"
+                ],
+                "$scrolling_pane_size": [
+                  "100%",
+                  "100%"
+                ],
+                "$scrolling_pane_offset": [
+                  0,
+                  0
+                ],
+                "$scroll_bar_right_padding_size": [
+                  0,
+                  0
+                ],
+                "layer": 4
+              }
+            },
+            {
+              "tabs": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  "100%c",
+                  16
+                ],
+                "collection_name": "form_buttons",
+                "factory": {
+                  "name": "buttons",
+                  "control_ids": {
+                    "button": "@server_form.backrooms_tab"
+                  }
+                },
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_contents",
+                    "binding_name_override": "#collection_length"
+                  }
+                ],
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [
+                  0,
+                  -9
+                ],
+                "layer": 6
+              }
+            }
+          ]
+        }
+      },
+      {
+        "note": {
+          "type": "panel",
+          "size": [
+            196,
+            204
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - 'backrooms_note:') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "paper": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_torn",
+                "size": [
+                  196,
+                  204
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "close@common.close_button": {
+                "$close_button_offset": [
+                  -8,
+                  8
+                ],
+                "layer": 30
+              }
+            },
+            {
+              "heading": {
+                "type": "label",
+                "text": "#text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 5,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#title_text - 'backrooms_note:')",
+                    "target_property_name": "#text"
+                  }
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  20,
+                  18
+                ],
+                "size": [
+                  116,
+                  10
+                ]
+              }
+            },
+            {
+              "scroll@common.scrolling_panel": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$show_background": false,
+                "size": [
+                  172,
+                  134
+                ],
+                "offset": [
+                  12,
+                  38
+                ],
+                "$scrolling_content": "server_form.backrooms_scrawl",
+                "$scroll_size": [
+                  5,
+                  "100% - 4px"
+                ],
+                "$scrolling_pane_size": [
+                  "100%",
+                  "100%"
+                ],
+                "$scrolling_pane_offset": [
+                  0,
+                  0
+                ],
+                "$scroll_bar_right_padding_size": [
+                  0,
+                  0
+                ],
+                "layer": 4
+              }
+            },
+            {
+              "tabs": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  "100%c",
+                  16
+                ],
+                "collection_name": "form_buttons",
+                "factory": {
+                  "name": "buttons",
+                  "control_ids": {
+                    "button": "@server_form.backrooms_tab"
+                  }
+                },
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_contents",
+                    "binding_name_override": "#collection_length"
+                  }
+                ],
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [
+                  0,
+                  -9
+                ],
+                "layer": 6
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "backrooms_rows": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      120,
+      "100%c"
+    ],
+    "collection_name": "form_buttons",
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "button": "@server_form.backrooms_row"
+      }
+    },
+    "bindings": [
+      {
+        "binding_name": "#form_button_contents",
+        "binding_name_override": "#collection_length"
+      }
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "backrooms_words": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      "100% - 6px",
+      "100%c + 6px"
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#form_text",
+          "color": [
+            0.17,
+            0.12,
+            0.08
+          ],
+          "shadow": false,
+          "layer": 5,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            2,
+            2
+          ],
+          "size": [
+            "100% - 4px",
+            "default"
+          ]
+        }
+      }
+    ]
+  },
+  "backrooms_scrawl": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      "100% - 6px",
+      "100%c + 6px"
+    ],
+    "controls": [
+      {
+        "text": {
+          "type": "label",
+          "text": "#form_text",
+          "color": [
+            0.17,
+            0.12,
+            0.08
+          ],
+          "shadow": false,
+          "layer": 5,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            10,
+            2
+          ],
+          "size": [
+            "100% - 12px",
+            "default"
+          ],
+          "line_padding": 1.5
+        }
+      }
+    ]
+  },
+  "backrooms_row@common.button": {
+    "size": [
+      120,
+      17
+    ],
+    "$pressed_button_name": "button.form_button_click",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "panel",
+          "size": [
+            120,
+            17
+          ],
+          "controls": [
+            {
+              "paper": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_row",
+                "size": [
+                  120,
+                  17
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "words": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 3,
+                "size": [
+                  112,
+                  10
+                ],
+                "text_alignment": "left",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "panel",
+          "size": [
+            120,
+            17
+          ],
+          "controls": [
+            {
+              "paper": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_row_hover",
+                "size": [
+                  120,
+                  17
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "words": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 3,
+                "size": [
+                  112,
+                  10
+                ],
+                "text_alignment": "left",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "panel",
+          "size": [
+            120,
+            17
+          ],
+          "controls": [
+            {
+              "paper": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_row_pressed",
+                "size": [
+                  120,
+                  17
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "words": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 3,
+                "size": [
+                  112,
+                  10
+                ],
+                "text_alignment": "left",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "backrooms_tab@common.button": {
+    "size": [
+      86,
+      16
+    ],
+    "$pressed_button_name": "button.form_button_click",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "panel",
+          "size": [
+            86,
+            16
+          ],
+          "controls": [
+            {
+              "paper": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_tab",
+                "size": [
+                  86,
+                  16
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "words": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 3,
+                "size": [
+                  78,
+                  10
+                ],
+                "text_alignment": "center",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "panel",
+          "size": [
+            86,
+            16
+          ],
+          "controls": [
+            {
+              "paper": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_tab_hover",
+                "size": [
+                  86,
+                  16
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "words": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 3,
+                "size": [
+                  78,
+                  10
+                ],
+                "text_alignment": "center",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "panel",
+          "size": [
+            86,
+            16
+          ],
+          "controls": [
+            {
+              "paper": {
+                "type": "image",
+                "texture": "textures/ui/backrooms_tab_pressed",
+                "size": [
+                  86,
+                  16
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "words": {
+                "type": "label",
+                "text": "#form_button_text",
+                "color": [
+                  0.17,
+                  0.12,
+                  0.08
+                ],
+                "shadow": false,
+                "layer": 3,
+                "size": [
+                  78,
+                  10
+                ],
+                "text_alignment": "center",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

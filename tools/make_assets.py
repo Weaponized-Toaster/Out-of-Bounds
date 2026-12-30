@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 import blocks, textures
+import desk, flashlight as torch, logo
 from textures import TINTS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,7 +24,7 @@ dump(RP / "textures/terrain_texture.json", {
     "resource_pack_name": "backrooms", "texture_name": "atlas.terrain", "padding": 8, "num_mip_levels": 4,
     "texture_data": {f"backrooms_{t}": {"textures": f"textures/blocks/{t}"} for t in names}})
 (RP / "texts").mkdir(exist_ok=True)
-(RP / "texts/en_US.lang").write_text("".join(f"tile.backrooms:{k}.name={v[0]}\n" for k, v in blocks.BLOCKS.items()) + "item.backrooms:almond_water=Almond Water\n", encoding="utf-8")
+(RP / "texts/en_US.lang").write_text("".join(f"tile.backrooms:{k}.name={v[0]}\n" for k, v in blocks.BLOCKS.items()) + "item.backrooms:almond_water=Almond Water\nitem.backrooms:flashlight=Flashlight\nitem.backrooms:batteries=Batteries\n", encoding="utf-8")
 dump(RP / "texts/languages.json", ["en_US"])
 
 # ---------- things to find ----------
@@ -36,19 +37,60 @@ def icon(size=64, k=8):
         row = np.array(dark) * (1 - s) + np.array(light) * s; im.paste(Image.fromarray(np.broadcast_to(row, (size * k, size * k, 3)).astype("uint8")), (0, 0), m)
     tube(17, 15, 47, 62, (84, 88, 90), (222, 226, 226), 5); tube(23, 9, 41, 17, (70, 74, 76), (206, 210, 210)); tube(25, 1, 39, 10, (120, 116, 104), (240, 236, 222))
     return im.resize((size, size), Image.LANCZOS)
-(RP / "textures/items").mkdir(exist_ok=True); icon().save(RP / "textures/items/almond_water.png")
+def tubes(parts, angle, size=64, k=8):
+    """Round metal things, drawn upright as (x0, y0, x1, y1, dark, light, corner), then turned."""
+    im = Image.new("RGBA", (size * k, size * k)); u = size * k / 64
+    for x0, y0, x1, y1, dark, light, r in parts:
+        m = Image.new("L", im.size); ImageDraw.Draw(m).rounded_rectangle([x0 * u, y0 * u, x1 * u, y1 * u], r * u, fill=255)
+        t = np.clip((np.arange(size * k) / u - x0) / (x1 - x0), 0, 1); s = np.clip(np.exp(-((t - .3) / .2) ** 2) + .35 * np.exp(-((t - .85) / .1) ** 2), 0, 1)[:, None]
+        row = np.array(dark) * (1 - s) + np.array(light) * s; im.paste(Image.fromarray(np.broadcast_to(row, (size * k, size * k, 3)).astype("uint8")), (0, 0), m)
+    return im.rotate(angle, Image.BICUBIC).resize((size, size), Image.LANCZOS)
+STEEL, BLACK, BRASS = ((96, 100, 102), (222, 226, 226)), ((22, 23, 25), (92, 96, 100)), ((150, 104, 40), (246, 208, 128))
+def flashlight():
+    """An ordinary one: black, a wide head, a ring of bare metal."""
+    grip = [(26.5, y, 37.5, y + 1.6, (10, 10, 11), (48, 50, 52), .4) for y in range(34, 52, 4)]
+    return tubes([(22, 1, 42, 5, (196, 186, 150), (255, 252, 232), 1.5), (20, 3, 44, 15, *BLACK, 2), (23, 14, 41, 20, *BLACK, 1.5), (25, 19, 39, 22, *STEEL, .6),
+                  (26, 21, 38, 60, *BLACK, 2), *grip, (30, 25, 34, 30, (150, 104, 40), (246, 208, 128), 1), (25, 56, 39, 62, *STEEL, 1.5)], -45)
+def batteries():
+    """Two, side by side, without a brand."""
+    one = lambda x, y: [(x + 6, y, x + 12, y + 5, *STEEL, 1), (x, y + 4, x + 18, y + 48, *BLACK, 2), (x, y + 4, x + 18, y + 17, *BRASS, 2)]
+    return tubes([*one(12, 6), *one(34, 10)], -14)
+(RP / "textures/items").mkdir(exist_ok=True); flashlight().save(RP / "textures/items/flashlight.png"); batteries().save(RP / "textures/items/batteries.png"); icon().save(RP / "textures/items/almond_water.png")
 dump(RP / "textures/item_texture.json", {"resource_pack_name": "backrooms", "texture_name": "atlas.items",
-    "texture_data": {"backrooms_almond_water": {"textures": "textures/items/almond_water"}}})
+    "texture_data": {f"backrooms_{t}": {"textures": f"textures/items/{t}"} for t in ("almond_water", "flashlight", "batteries")}})
 dump(BP / "items/almond_water.json", {"format_version": "1.21.90", "minecraft:item": {
-    "description": {"identifier": "backrooms:almond_water", "menu_category": {"category": "none"}},
+    "description": {"identifier": "backrooms:almond_water", "menu_category": {"category": "none", "is_hidden_in_commands": False}},
     "components": {"minecraft:icon": "backrooms_almond_water", "minecraft:display_name": {"value": "item.backrooms:almond_water"}, "minecraft:max_stack_size": 16,
         "minecraft:food": {"nutrition": 8, "saturation_modifier": .8, "can_always_eat": True}, "minecraft:use_animation": "drink",
         "minecraft:use_modifiers": {"use_duration": 1.6, "movement_modifier": .35}}}})
+def item(name, **components):
+    dump(BP / f"items/{name}.json", {"format_version": "1.21.90", "minecraft:item": {
+        "description": {"identifier": f"backrooms:{name}", "menu_category": {"category": "none", "is_hidden_in_commands": False}},
+        "components": {"minecraft:icon": f"backrooms_{name}", "minecraft:display_name": {"value": f"item.backrooms:{name}"}, **{f"minecraft:{k}": v for k, v in components.items()}}}})
+# Its durability is the charge in its batteries. How long a point lasts is in flashlight.js.
+item("flashlight", max_stack_size=1, durability={"max_durability": 120}, hand_equipped=True, allow_off_hand=True)
+item("batteries", max_stack_size=16)
+# In the hand it is a real thing: see flashlight.py. In the inventory and on the floor it stays the drawing.
+for folder in ("attachables", "animations", "models/entity", "textures/entity"): (RP / folder).mkdir(parents=True, exist_ok=True)
+for part, picture in zip(("", "_mer"), torch.textures()): picture.save(RP / f"textures/entity/backrooms_flashlight{part}.png")
+dump(RP / "textures/entity/backrooms_flashlight.texture_set.json", {"format_version": "1.16.100", "minecraft:texture_set": {"color": "backrooms_flashlight", "metalness_emissive_roughness": "backrooms_flashlight_mer"}})
+dump(RP / "models/entity/flashlight.geo.json", torch.geometry())
+dump(RP / "animations/flashlight.json", {"format_version": "1.8.0", "animations": {f"animation.backrooms.flashlight.{n}": {"loop": True, "bones": {"flashlight": {"position": p, "rotation": r}}} for n, (p, r) in torch.POSES.items()}})
+dump(RP / "attachables/flashlight.json", {"format_version": "1.10.0", "minecraft:attachable": {"description": {"identifier": "backrooms:flashlight",
+    "materials": {"default": "entity_alphatest", "enchanted": "entity_alphatest_glint"}, "textures": {"default": "textures/entity/backrooms_flashlight", "enchanted": "textures/misc/enchanted_item_glint"},
+    "geometry": {"default": "geometry.backrooms_flashlight"}, "animations": {n: f"animation.backrooms.flashlight.{n}" for n in torch.POSES},
+    "scripts": {"animate": [{n: f"{'' if n.startswith('first') else '!'}c.is_first_person && c.item_slot == '{'main' if n.endswith('main') else 'off'}_hand'"} for n in torch.POSES]},
+    "render_controllers": ["controller.render.item_default"]}}})
+# Everything it takes can be in a crate, and it fits in the hands: someone who is already lost can still make one. Batteries, nobody can.
+dump(BP / "recipes/flashlight.json", {"format_version": "1.20.10", "minecraft:recipe_shapeless": {
+    "description": {"identifier": "backrooms:flashlight"}, "tags": ["crafting_table"], "unlock": [{"item": "minecraft:iron_ingot"}, {"item": "backrooms:batteries"}],
+    "ingredients": [{"item": "minecraft:iron_ingot"}, {"item": "minecraft:iron_ingot"}, {"item": "minecraft:redstone"}, {"item": "minecraft:torch"}],
+    "result": {"item": "backrooms:flashlight"}}})
 # What people were carrying when it happened to them. Mostly ordinary; now and then, what they went mining for.
 def pool(rolls, **entries):
     out = []
     for name, (weight, *more) in entries.items():
-        e = {"type": "item", "name": ("backrooms:" if name == "almond_water" else "minecraft:") + name, "weight": weight, "functions": []}
+        e = {"type": "item", "name": ("backrooms:" if name in ("almond_water", "flashlight", "batteries") else "minecraft:") + name, "weight": weight, "functions": []}
         for m in more:
             if isinstance(m, tuple): e["functions"].append({"function": "set_count", "count": {"min": m[0], "max": m[1]}})
             elif m == "worn": e["functions"].append({"function": "set_damage", "damage": {"min": .15, "max": .7}})
@@ -57,14 +99,14 @@ def pool(rolls, **entries):
         out.append(e)
     return {"rolls": rolls if isinstance(rolls, int) else {"min": rolls[0], "max": rolls[1]}, "entries": out}
 dump(BP / "loot_tables/backrooms/crate.json", {"pools": [
-    pool((2, 3), bread=(14, (2, 5)), torch=(12, (4, 12)), coal=(10, (3, 9)), cooked_beef=(10, (1, 4)), almond_water=(12, (1, 2)), leather=(5, (1, 4)), string=(5, (2, 6)), paper=(5, (1, 5)), compass=(4,), clock=(4,), spyglass=(3,)),
-    pool((1, 2), iron_ingot=(20, (3, 9)), gold_ingot=(12, (2, 7)), redstone=(8, (4, 12)), lapis_lazuli=(8, (3, 9)), emerald=(8, (1, 5)), ender_pearl=(6, (1, 3)), name_tag=(6,), iron_pickaxe=(7, "worn", 8), iron_sword=(6, "worn", 8), iron_boots=(5, "worn", 8), leather_chestplate=(4, "worn")),
+    pool((2, 3), bread=(14, (2, 5)), torch=(12, (4, 12)), coal=(10, (3, 9)), cooked_beef=(10, (1, 4)), almond_water=(12, (1, 2)), batteries=(14, (1, 2)), leather=(5, (1, 4)), string=(5, (2, 6)), paper=(5, (1, 5)), compass=(4,), clock=(4,), spyglass=(3,)),
+    pool((1, 2), iron_ingot=(20, (3, 9)), gold_ingot=(12, (2, 7)), redstone=(8, (4, 12)), lapis_lazuli=(8, (3, 9)), emerald=(8, (1, 5)), flashlight=(14,), ender_pearl=(6, (1, 3)), name_tag=(6,), iron_pickaxe=(7, "worn", 8), iron_sword=(6, "worn", 8), iron_boots=(5, "worn", 8), leather_chestplate=(4, "worn")),
     pool(1, diamond=(30, (1, 4)), book=(26, 18), golden_apple=(16, (1, 2)), experience_bottle=(14, (3, 9)), diamond_pickaxe=(7, "worn", 16), diamond_chestplate=(5, "worn", 16), music_disc_13=(5,), music_disc_wait=(5,), netherite_scrap=(5,), totem_of_undying=(3,), enchanted_golden_apple=(2,)) ]})
 
 # ---------- air ----------
 # id: (fog start, end, colour, haze density). Open areas see further, through thicker air.
 for fog_id, (start, end, colour, haze) in {"level_0": (10.0, 46.0, "#8C7F4A", .12), "level_0_open": (16.0, 60.0, "#968A58", .2),
-                                           "level_0_dark": (1.0, 15.0, "#000000", .02),
+                                           "level_0_dark": (1.0, 15.0, "#000000", .02), "level_0_beam": (3.0, 18.0, "#000000", .02),   # as far as the beam reaches, and no further
                                            # Clear for the first 18 blocks, so that looking down a hole shows only black.
                                            "level_0_holes": (18.0, 60.0, "#7D7143", .05)}.items():
     fog = {"fog_start": start, "fog_end": end, "fog_color": colour, "render_distance_type": "fixed"}
@@ -110,6 +152,108 @@ dump(RP / "particles/sliver.json", {"format_version": "1.10.0", "particle_effect
             "facing_camera_mode": "rotate_y", "uv": {"texture_width": 128, "texture_height": 128,
                 "uv": ["math.floor(variable.particle_random_3 * 64)", "math.floor(variable.particle_random_4 * 112)"], "uv_size": [64, 10]}},
         "minecraft:particle_appearance_lighting": {}}}})
+
+# ---------- the beam of a flashlight ----------
+# Drawn by beams.js: light added to what is behind it. Each particle fades in and out over a few ticks, and since a
+# new one comes every tick, they always add up to the same brightness: sin2 at four even steps is 2, and at three 1.5.
+def light(a): im = np.full((*a.shape, 4), 255, "uint8"); im[..., 3] = (a * 255 + np.random.default_rng(4).uniform(-.5, .5, a.shape)).round().clip(0, 255) * (a > 0); return Image.fromarray(im)
+v, u = np.mgrid[0:512, 0:1024]; u = (u + .5) / 1024; v = np.abs((v + .5) / 256 - 1)        # the lamp is on the left, and the cone opens to the right
+cone = np.clip(1 - (v / (.03 + .95 * u)) ** 2, 0, 1) ** 1.5 * (.25 + .75 * (1 - u) ** 2) * np.clip((1 - u) / .25, 0, 1) * np.clip(u / .02, 0, 1)
+# From behind the lamp, the near end is right in your face and the far end lies on top of the spot: so yours is faint at both.
+rise = np.clip((u - .05) / .4, 0, 1); own = np.clip(1 - (v / (.03 + .95 * u)) ** 2, 0, 1) ** 2 * rise * rise * (3 - 2 * rise) * (1 - u) ** 1.5 * 1.6
+v, u = np.mgrid[0:512, 0:512]; r = np.hypot(u - 255.5, v - 255.5) / 256
+spot = .45 * np.clip(1 - r / .6, 0, 1) + .55 * np.clip((1 - r) / .3, 0, 1) ** 1.5; glare = np.clip(1 - r, 0, 1) ** 3 + .8 * np.clip(1 - r / .18, 0, 1)
+for name, a, strength, size, facing, aim in (("beam", cone, .50, ["variable.len", "variable.wide"], "lookat_direction", True),
+                                             ("beam_own", own, .50, ["variable.len", "variable.wide"], "lookat_direction", True),
+                                             ("beam_spot", spot, .60, ["variable.wide", "variable.wide"], "direction_z", True),
+                                             ("beam_glare", glare.clip(0, 1), 1, ["variable.wide", "variable.wide"], "lookat_xyz", False)):
+    light(a).save(RP / f"textures/particle/backrooms_{name}.png"); h, w = a.shape
+    way = {"direction": {"mode": "custom", "custom_direction": ["variable.dx", "variable.dy", "variable.dz"]}} if aim else {}
+    dump(RP / f"particles/{name}.json", {"format_version": "1.10.0", "particle_effect": {
+        "description": {"identifier": f"backrooms:{name}", "basic_render_parameters": {"material": "particles_add", "texture": f"textures/particle/backrooms_{name}"}},
+        "components": {
+            "minecraft:emitter_rate_instant": {"num_particles": 1}, "minecraft:emitter_lifetime_once": {"active_time": 0.2}, "minecraft:emitter_shape_point": {},
+            "minecraft:particle_lifetime_expression": {"max_lifetime": "variable.life"}, "minecraft:particle_initial_speed": 0,
+            "minecraft:particle_appearance_billboard": {"size": size, "facing_camera_mode": facing, **way,
+                "uv": {"texture_width": w, "texture_height": h, "uv": [0, 0], "uv_size": [w, h]}},
+            "minecraft:particle_appearance_tinting": {"color": [1, 0.95, 0.82, f"{strength / 2} * variable.light * (1 - math.cos(360 * variable.particle_age / variable.particle_lifetime)) / 2"]}}}})
+# The same circle once more, to light up the wall itself: these multiply what is behind them. Bedrock has no such material, so
+# it is ours. (DestColor with One would be simpler, but particles do not support that pair: they come out as solid squares.)
+# It is times twice the colour, so mid-grey changes nothing. Vibrant Visuals ignores it, and beams.js does not use it there.
+dump(RP / "materials/particles.material", {"materials": {"version": "1.0.0",
+    "backrooms_double:particles_blend": {"blendSrc": "DestColor", "blendDst": "SourceColor"}}})
+disc = np.clip((1 - r) / .55, 0, 1) ** 1.2; small = disc.reshape(256, 2, 256, 2).mean((1, 3))
+effect = json.loads((RP / "particles/beam_spot.json").read_text(encoding="utf-8")); e = effect["particle_effect"]; c = e["components"]
+e["description"] = {"identifier": f"backrooms:beam_light", "basic_render_parameters": {
+    "material": "backrooms_double", "texture": f"textures/particle/backrooms_beam_light"}}
+c["minecraft:emitter_rate_instant"] = {"num_particles": "variable.layers"}
+# a colour cannot fade it to grey, so the fading is drawn: 16 frames, 4 by 4
+im = np.full((1024, 1024, 4), 255, "uint8")
+for k in range(16):
+    x, y = k % 4 * 256, k // 4 * 256; im[y:y + 256, x:x + 256, :3] = (128 + 127 * small * (1 - math.cos(2 * math.pi * (k + .5) / 16)) / 2).round()[..., None]
+frame = "math.min(15, math.floor(16 * variable.particle_age / variable.particle_lifetime))"
+c["minecraft:particle_appearance_billboard"]["uv"] = {"texture_width": 1024, "texture_height": 1024,
+    "uv": [f"256 * math.mod({frame}, 4)", f"256 * math.floor({frame} / 4)"], "uv_size": [256, 256]}
+c["minecraft:particle_appearance_tinting"] = {"color": [1, 1, 1, 1]}
+Image.fromarray(im).save(RP / f"textures/particle/backrooms_beam_light.png"); dump(RP / f"particles/beam_light.json", effect)
+
+# For Vibrant Visuals the same thing is a model (walls.js), 2 blocks wide, along each of the three axes. What is behind it gets
+# multiplied by how bright it is. Two things decide that. The overlay colour is the same everywhere, and has to be what changes
+# nothing: 4, as white itself is too dark. On top of that comes the glow, the emissive part of the texture
+# set: at full strength about 24 times as much. It holds the shape of the beam, one picture for each strength. There are two
+# layers, as one is not strong enough. It is made of strips that form a circle, so that there are no corners to see.
+dump(RP / "materials/entity.material", {"materials": {"version": "1.0.0", "backrooms_double:entity_alphablend": {"blendSrc": "DestColor", "blendDst": "SourceColor"}}})
+(RP / "textures/entity").mkdir(exist_ok=True)
+noise = np.random.default_rng(1).random((512, 512))      # hides the steps between the few levels of glow there are
+for n in range(1, 11):
+    total = 1 + (0.8 * 2 ** n - 1) * disc ** 1.3; name = f"backrooms_beam_light_{n}"
+    glow = np.clip((np.sqrt(total) - 1) / 24, 0, 1) * 255
+    im = np.zeros((512, 512, 3), "uint8"); im[..., 1] = np.clip(np.floor(glow + noise * (disc > 0)), 0, 255); im[..., 2] = 255; Image.fromarray(im).save(RP / f"textures/entity/{name}_mer.png")
+    Image.new("RGBA", (512, 512), (255,) * 4).save(RP / f"textures/entity/{name}.png")
+    dump(RP / f"textures/entity/{name}.texture_set.json", {"format_version": "1.16.100", "minecraft:texture_set": {"color": name, "metalness_emissive_roughness": f"{name}_mer"}})
+# Around a corner the circle is folded, and only the part in front of the corner may be there: the rest would come out on the
+# other side of a doorway, and where two of them overlap they multiply each other. The same goes for where a wall ends. So there
+# are shapes that stop somewhere: for each plane, along either of its directions, either way, at 31 places. walls.js picks one by number (see shape there).
+RUNS = {"east": ((2, -1), (1, -1)), "west": ((2, 1), (1, -1)), "up": ((0, 1), (2, -1)), "down": ((0, 1), (2, 1)), "north": ((0, 1), (1, -1)), "south": ((0, -1), (1, -1))}
+def strips(plane, cut, way, level):
+    other = 3 - plane - cut
+    for k in range(level, 16):
+        low = k if way > 0 else -k - 1; half = round(math.sqrt(256 - (k + .5) ** 2), 3)
+        origin, size = [0, 0, 0], [0, 0, 0]
+        origin[cut], size[cut], origin[other], size[other] = low, 1, -half, 2 * half
+        sides = {}
+        for face in (("east", "west"), ("up", "down"), ("north", "south"))[plane]:
+            uv = {"uv": [], "uv_size": []}
+            for axis, sign in RUNS[face]:       # the picture's left to right, then its top to bottom
+                near = origin[axis] if sign > 0 else -origin[axis] - size[axis]; uv["uv"].append((16 + near) * 16); uv["uv_size"].append(size[axis] * 16)
+            sides[face] = uv
+        yield {"origin": origin, "size": size, "uv": sides}
+SHAPES = [(plane, None, 0, 0) for plane in range(3)] + [(plane, cut, way, level) for plane in range(3) for cut in range(3) if cut != plane for way in (1, -1) for level in range(-15, 16)]
+def shape(plane, cut, way, level):
+    if cut is None: cut = 2 if plane == 1 else 1; return [*strips(plane, cut, 1, 0), *strips(plane, cut, -1, 0)]
+    return list(strips(plane, cut, way, level))
+(RP / "models/entity/beam_light.geo.json").write_text(json.dumps({"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": f"geometry.backrooms_beam_light_{n}",
+    "texture_width": 512, "texture_height": 512, "visible_bounds_width": 24, "visible_bounds_height": 24, "visible_bounds_offset": [0, 0, 0]},
+    "bones": [{"name": "all", "pivot": [0, 0, 0], "cubes": shape(*which) * 2}]} for n, which in enumerate(SHAPES)]}, separators=(",", ":")), encoding="utf-8")
+dump(RP / "animations/beam_light.json", {"format_version": "1.8.0", "animations": {"animation.backrooms.beam_light": {"loop": True, "bones": {"all": {"scale": "q.property('backrooms:wide')"}}}}})
+dump(RP / "render_controllers/beam_light.json", {"format_version": "1.8.0", "render_controllers": {"controller.render.backrooms_beam_light": {
+    "arrays": {"textures": {"Array.strengths": [f"Texture.strength{n}" for n in range(1, 11)]}, "geometries": {"Array.shapes": [f"Geometry.shape{n}" for n in range(len(SHAPES))]}},
+    "geometry": "Array.shapes[q.property('backrooms:shape')]", "materials": [{"*": "Material.default"}], "textures": ["Array.strengths[q.property('backrooms:power') - 1]"], "ignore_lighting": True,
+    "overlay_color": {"r": 4.0, "g": 4.0, "b": 4.0, "a": 1.0},
+    "part_visibility": [{"all": "q.property('backrooms:power') > 0"}]}}})
+dump(RP / "entity/beam_light.json", {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": "backrooms:beam_light",
+    "materials": {"default": "backrooms_double"}, "textures": {f"strength{n}": f"textures/entity/backrooms_beam_light_{n}" for n in range(1, 11)}, "geometry": {f"shape{n}": f"geometry.backrooms_beam_light_{n}" for n in range(len(SHAPES))},
+    "animations": {"size": "animation.backrooms.beam_light"}, "scripts": {"animate": ["size"]}, "render_controllers": ["controller.render.backrooms_beam_light"]}}})
+# Nothing can touch it, hit it or be stopped by it, and it is never saved. What you click on is what is behind it.
+# It lies against walls and, around corners, in them: it must not suffocate there. If anything ever does hurt it, nobody hears.
+dump(RP / "sounds.json", {"entity_sounds": {"entities": {"backrooms:beam_light": {"volume": 0.0, "pitch": 1.0, "events": {"hurt": "", "death": "", "ambient": ""}}}}})
+ghost = {"minecraft:breathable": {"breathes_air": True, "breathes_water": True, "breathes_lava": True, "breathes_solids": True}, "minecraft:fire_immune": {}, "minecraft:physics": {"has_gravity": False, "has_collision": False}, "minecraft:collision_box": {"width": 0, "height": 0}, "minecraft:transient": {},
+    "minecraft:custom_hit_test": {"hitboxes": [{"pivot": [0, -100, 0], "width": 0, "height": 0}]},
+    "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": False}, "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": "no"}]}}
+number = lambda kind, top, start: {"type": kind, "range": [type(top)(0), top],     # one 0 instead of 0.0, and the game drops them all
+    "default": start, "client_sync": True}
+dump(BP / "entities/beam_light.json", {"format_version": "1.21.0", "minecraft:entity": {"description": {"identifier": "backrooms:beam_light", "is_spawnable": False, "is_summonable": True,
+    "properties": {"backrooms:shape": number("int", len(SHAPES) - 1, 0), "backrooms:power": number("int", 10, 0), "backrooms:wide": number("float", 10.0, 0.0)}}, "components": ghost}})
 
 # ---------- Vibrant Visuals ----------
 # Only these blocks are real light sources. backrooms:light_panel is the other half of
@@ -222,12 +366,18 @@ dump(RP / "sounds/sound_definitions.json", {"format_version": "1.20.20", "sound_
     "backrooms.thud": {**sd("thud"), "min_distance": 6.0, "max_distance": 48.0},
     "backrooms.tick": {**sd("tick", volume=.7), "min_distance": 3.0, "max_distance": 20.0}}})
 
+# ---------- the screens of the desk ----------
+(RP / "textures/ui").mkdir(parents=True, exist_ok=True)
+pictures = {"folder": logo.folder_icon(), "paper": logo.paper_icon(), **desk.pictures(RP / "textures/blocks")}
+for name, picture in pictures.items(): picture.save(RP / f"textures/ui/backrooms_{name}.png")
+dump(RP / "ui/server_form.json", desk.screens(pictures))
+
 # ---------- manifests (stable UUIDs) ----------
 uid = lambda s: str(uuid.uuid5(uuid.UUID("4b0d5f0e-6a0d-4d57-9c1e-2a7f30b1c955"), s))
 # Do NOT raise V while developing: worlds remember the exact version and silently drop the pack
-# if it changes. Set BUILD instead, such as "1.1 in progress, 1" (shown in the description); V changes only for a release.
-V, ENG = [1, 0, 0], [1, 26, 60]
-BUILD = ""                               # empty for a release
+# if it changes. Set BUILD instead, such as "1.1 in progress, 2" (shown in the description); V changes only for a release.
+V, ENG = [1, 1, 0], [1, 26, 60]
+BUILD = ""                                                  # empty for a release
 meta = {"license": "CC BY-SA 3.0"}
 dump(RP / "manifest.json", {"format_version": 2, "metadata": meta, "header": {"name": "The Backrooms RP",
     "description": "Resources for The Backrooms", "uuid": uid("rp"), "version": V, "min_engine_version": ENG, "pack_scope": "world"},
@@ -237,7 +387,7 @@ dump(BP / "manifest.json", {"format_version": 2, "metadata": meta, "header": {"n
     "description": "An endless maze of yellow rooms. Something plays behind the walls. Do not look away." + (f" (build {BUILD})" if BUILD else ""), "uuid": uid("bp"), "version": V, "min_engine_version": ENG},
     "modules": [{"type": "data", "uuid": uid("bpd"), "version": V},
         {"type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": uid("bps"), "version": V}],
-    "dependencies": [{"uuid": uid("rp"), "version": V}, {"module_name": "@minecraft/server", "version": "2.12.0"},
+    "dependencies": [{"uuid": uid("rp"), "version": V}, {"module_name": "@minecraft/server", "version": "2.12.0"}, {"module_name": "@minecraft/server-ui", "version": "2.4.0"},
         {"module_name": "@minecraft/server-graphics", "version": "1.0.0"}]})
 for pack in (RP, BP): shutil.copyfile(ROOT / "CREDITS.md", pack / "CREDITS.md")     # the credits go wherever the packs go
 print("assets ok")
